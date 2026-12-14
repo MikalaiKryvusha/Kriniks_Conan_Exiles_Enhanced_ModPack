@@ -316,6 +316,6 @@ Send feedback, questions, crash reports and suggestions to the pack author by em
 
 ---
 
-<p align="center"><sub>Лицензия MIT, © 2026 <b>Mikalai Kryvusha</b> aka <b>KOT KRINIK</b> · Николай Кривуша aka Кот Криник. Моды других авторов принадлежат своим правообладателям, которые названы в <a href="https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack">README</a>.</sub></p>
+<p align="center"><sub>© 2026 <b>Mikalai Kryvusha</b> aka <b>KOT KRINIK</b> · Николай Кривуша aka Кот Криник. Моды других авторов принадлежат своим правообладателям, которые названы в <a href="https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack">README</a>.</sub></p>
 
-<p align="center"><sub>MIT license, © 2026 <b>Mikalai Kryvusha</b> aka <b>KOT KRINIK</b>. Mods by other authors belong to their rights holders, who are named in the <a href="https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack">README</a>.</sub></p>
+<p align="center"><sub>© 2026 <b>Mikalai Kryvusha</b> aka <b>KOT KRINIK</b>. Mods by other authors belong to their rights holders, who are named in the <a href="https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack">README</a>.</sub></p>

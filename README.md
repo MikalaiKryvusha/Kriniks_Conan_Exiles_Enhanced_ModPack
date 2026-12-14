@@ -14,7 +14,6 @@
   <a href="#english"><img src="https://img.shields.io/badge/English-2C7BE5?style=for-the-badge" alt="English"></a>
 </p>
 
-[![Лицензия: MIT](https://img.shields.io/badge/Лицензия-MIT-FF1A8C.svg?style=flat-square)](LICENSE)
 [![Версия сборки](https://img.shields.io/badge/Версия_сборки-0.9.1-FF1A8C.svg?style=flat-square)](#1-общие-сведения)
 [![Игра](https://img.shields.io/badge/Conan_Exiles_Enhanced-3.1.1-brightgreen.svg?style=flat-square)](#3-установка)
 [![Моды](https://img.shields.io/badge/Модов-9_+_63-8E44AD.svg?style=flat-square)](#2-состав-сборки)
@@ -211,9 +210,9 @@
 
 ## 8. Лицензия
 
-Лицензия [MIT](LICENSE). © 2026 **Mikalai Kryvusha** aka **KOT KRINIK** · Николай Кривуша aka Кот Криник.
+© 2026 **Mikalai Kryvusha** aka **KOT KRINIK** · Николай Кривуша aka Кот Криник.
 
-Сборка выпущена под лицензией MIT и открыта для ознакомления всему человечеству. Лицензия MIT распространяется на работу автора сборки: моды Krinik, лаунчер, конфиги, скрипты и тексты этого репозитория. Файлы других правообладателей в репозитории остаются под своими лицензиями: у загрузчика UE4SS лицензия MIT © Narknon (`_unpacked/UE4SS/ue4ss/LICENSE`), у шрифтов лицензия SIL Open Font License (`_config/branding/fonts/`).
+Автор сохраняет права на свою работу. Условия ранее полученных копий не меняются. Файлы других правообладателей в репозитории остаются под своими лицензиями: у загрузчика UE4SS лицензия MIT © Narknon (`_unpacked/UE4SS/ue4ss/LICENSE`), у шрифтов лицензия SIL Open Font License (`_config/branding/fonts/`).
 
 Спасибо и приятной игры!
 
@@ -231,7 +230,6 @@
   <a href="#english"><img src="https://img.shields.io/badge/English-2C7BE5?style=for-the-badge" alt="English"></a>
 </p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-FF1A8C.svg?style=flat-square)](LICENSE)
 [![Pack version](https://img.shields.io/badge/Pack_version-0.9.1-FF1A8C.svg?style=flat-square)](#1-general)
 [![Game](https://img.shields.io/badge/Conan_Exiles_Enhanced-3.1.1-brightgreen.svg?style=flat-square)](#3-installation)
 [![Mods](https://img.shields.io/badge/Mods-9_+_63-8E44AD.svg?style=flat-square)](#2-contents-of-the-pack)
@@ -428,8 +426,8 @@ The report holds the game logs, crash records without memory dumps and the Lua m
 
 ## 8. License
 
-License [MIT](LICENSE). © 2026 **Mikalai Kryvusha** aka **KOT KRINIK** · Николай Кривуша aka Кот Криник.
+© 2026 **Mikalai Kryvusha** aka **KOT KRINIK** · Николай Кривуша aka Кот Криник.
 
-The pack is released under the MIT license and is open for anyone to study. The MIT license covers the work of the pack author: the Krinik mods, the launcher, the configs, the scripts and the texts of this repository. Files of other rights holders in the repository keep their own licenses: the UE4SS loader is MIT © Narknon (`_unpacked/UE4SS/ue4ss/LICENSE`), the fonts are under the SIL Open Font License (`_config/branding/fonts/`).
+The author reserves all rights to new contributions. Copies previously distributed under a license retain their original terms. Files of other rights holders in the repository keep their own licenses: the UE4SS loader is MIT © Narknon (`_unpacked/UE4SS/ue4ss/LICENSE`), the fonts are under the SIL Open Font License (`_config/branding/fonts/`).
 
 Thank you, and enjoy the game!
