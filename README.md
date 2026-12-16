@@ -24,6 +24,8 @@
 
 **Сборка модов Krinik Mod Pack для Conan Exiles Enhanced 3.2.0 объединяет 9 модов автора сборки, 63 мода других авторов из Мастерской Steam и с Nexus Mods, загрузчик UE4SS и лаунчер. Сборка рассчитана на русскую версию игры.**
 
+**Для игры 3.2.0** скачайте [лаунчер 1.2.1](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/launcher-v1.2.1) и установите [сборку 0.9.2](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.2). Если сборка 0.9.2 уже установлена, нажмите «Обновить лаунчер». Для игры 3.1.1 используйте [сборку 0.9.1](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.1). Перед обновлением сохраните копию папки `ConanSandbox/Saved`.
+
 Установить сборку, обновить её, запустить с ней игру и удалить сборку можно в одном окне лаунчера. Лаунчер находит игру на компьютере и может скачать сборку с GitHub. О новой версии сборки лаунчер сообщает сам, а себя обновляет отдельно от сборки. Отчёт для автора сборки игрок собирает прямо из меню игры.
 
 <p align="center">
@@ -250,6 +252,8 @@
 </p>
 
 **Krinik Mod Pack is a mod pack for Conan Exiles Enhanced 3.2.0: 9 mods by the pack author, 63 mods by other authors from the Steam Workshop and Nexus Mods, the UE4SS loader and a launcher. The pack targets the Russian version of the game.**
+
+**For game 3.2.0**, download [launcher 1.2.1](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/launcher-v1.2.1) and install [pack 0.9.2](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.2). If you already have 0.9.2, choose Update launcher. For game 3.1.1, use [pack 0.9.1](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.1). Back up `ConanSandbox/Saved` before updating.
 
 From a single launcher window you can install, update and remove the pack and start the game with it. The launcher finds the game on your computer and can download the pack from GitHub. It tells you when a new version of the pack is out, and it updates itself separately from the pack. You can collect a report for the pack author right from the game menu.
 
