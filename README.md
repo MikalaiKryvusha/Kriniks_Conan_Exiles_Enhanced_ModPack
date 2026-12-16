@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="art/logos/krinik-modpack-logo.webp" alt="Krinik Mod Pack" width="640">
+  <a href="art/screenshots/hero_oasis_0_9_2.webp"><img src="art/screenshots/hero_oasis_0_9_2.webp" alt="Conan Exiles Enhanced 3.2.0 · Krinik Mod Pack 0.9.2" width="100%"></a>
 </p>
 
 <a id="russian"></a>
@@ -35,9 +35,16 @@
 
 <table>
   <tr>
-    <td align="center" width="33%"><img src="art/screenshots/hero_oasis_1.webp" alt="Оазис в пустыне, HUD Hosav на русском языке и мини-карта" width="100%"><br>Оазис в пустыне, HUD Hosav на русском языке и мини-карта</td>
-    <td align="center" width="33%"><img src="art/screenshots/bow_first_person.webp" alt="Вид от первого лица: лук в руках героя" width="100%"><br>Вид от первого лица: лук в руках героя</td>
-    <td align="center" width="33%"><img src="art/screenshots/mods_settings.webp" alt="Окно настроек модов Xevyr'а" width="100%"><br>Окно настроек модов Xevyr'а</td>
+    <td align="center" width="50%"><a href="art/screenshots/jump_shot.jpg"><img src="art/screenshots/jump_shot.jpg" alt="Стрельба в прыжке" width="100%"></a><br><b>Стрельба в прыжке</b></td>
+    <td align="center" width="50%"><a href="art/screenshots/cliff_climb.jpg"><img src="art/screenshots/cliff_climb.jpg" alt="Лазание по скалам" width="100%"></a><br><b>Лазание по скалам</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="art/screenshots/bow_first_person.webp"><img src="art/screenshots/bow_first_person.webp" alt="Стрельба от первого лица" width="100%"></a><br><b>Стрельба от первого лица</b></td>
+    <td align="center" width="50%"><a href="art/screenshots/first_person_shadow.webp"><img src="art/screenshots/first_person_shadow.webp" alt="Тень героя от первого лица" width="100%"></a><br><b>Тень героя от первого лица</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="art/screenshots/mods_settings.webp"><img src="art/screenshots/mods_settings.webp" alt="Настройки счётчика урона" width="100%"></a><br><b>Настройки счётчика урона</b></td>
+    <td align="center" width="50%"><a href="art/screenshots/fishing_settings.webp"><img src="art/screenshots/fishing_settings.webp" alt="Рыбалка в Exiles Fishing" width="100%"></a><br><b>Рыбалка в Exiles Fishing</b></td>
   </tr>
 </table>
 
@@ -163,6 +170,10 @@
 
 ### 3.1. Установка лаунчером
 
+<p align="center">
+  <a href="art/screenshots/launcher_121_ru.png"><img src="art/screenshots/launcher_121_ru.png" alt="Лаунчер 1.2.1 после установки сборки 0.9.2" width="860"></a>
+</p>
+
 1. Убедитесь, что установлена игра Conan Exiles Enhanced 3.2.0 (билд CL-386452).
 2. Скачайте со страницы лаунчера 1.2.1 на GitHub файл `KrinikConanLauncher.exe` и запустите его из любой папки. Лаунчер сам найдёт игру на компьютере.
 3. Нажмите «Установить сборку». Лаунчер сверит файлы по списку, скачает недостающие, проверит их и установит сборку.
@@ -264,9 +275,16 @@ From a single launcher window you can install, update and remove the pack and st
 
 <table>
   <tr>
-    <td align="center" width="33%"><img src="art/screenshots/hero_oasis_1.webp" alt="An oasis in the desert, the Hosav HUD in Russian and the minimap" width="100%"><br>An oasis in the desert, the Hosav HUD in Russian and the minimap</td>
-    <td align="center" width="33%"><img src="art/screenshots/bow_first_person.webp" alt="First-person view: the bow in the hero's hands" width="100%"><br>First-person view: the bow in the hero's hands</td>
-    <td align="center" width="33%"><img src="art/screenshots/mods_settings.webp" alt="Settings window for Xevyr's mods" width="100%"><br>Settings window for Xevyr's mods</td>
+    <td align="center" width="50%"><a href="art/screenshots/jump_shot.jpg"><img src="art/screenshots/jump_shot.jpg" alt="Archery in midair" width="100%"></a><br><b>Archery in midair</b></td>
+    <td align="center" width="50%"><a href="art/screenshots/cliff_climb.jpg"><img src="art/screenshots/cliff_climb.jpg" alt="Climbing the sandstone cliffs" width="100%"></a><br><b>Climbing the sandstone cliffs</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="art/screenshots/bow_first_person.webp"><img src="art/screenshots/bow_first_person.webp" alt="First-person archery" width="100%"></a><br><b>First-person archery</b></td>
+    <td align="center" width="50%"><a href="art/screenshots/first_person_shadow.webp"><img src="art/screenshots/first_person_shadow.webp" alt="First-person character shadow" width="100%"></a><br><b>First-person character shadow</b></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="art/screenshots/mods_settings.webp"><img src="art/screenshots/mods_settings.webp" alt="Damage meter settings" width="100%"></a><br><b>Damage meter settings</b></td>
+    <td align="center" width="50%"><a href="art/screenshots/fishing_settings.webp"><img src="art/screenshots/fishing_settings.webp" alt="Exiles Fishing settings" width="100%"></a><br><b>Exiles Fishing settings</b></td>
   </tr>
 </table>
 
@@ -391,6 +409,10 @@ Table 1 — Mods of the pack
 Use the launcher or download the archive yourself. If you updated the game to 3.2.0, update the pack before playing.
 
 ### 3.1. Installing with the launcher
+
+<p align="center">
+  <a href="art/screenshots/launcher_121_en.png"><img src="art/screenshots/launcher_121_en.png" alt="Launcher 1.2.1 after installing pack 0.9.2" width="860"></a>
+</p>
 
 1. Make sure Conan Exiles Enhanced 3.2.0 (build CL-386452) is installed.
 2. Download `KrinikConanLauncher.exe` from the launcher 1.2.1 release page on GitHub and run it from any folder. The launcher finds the game on your computer by itself.
