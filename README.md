@@ -27,7 +27,7 @@
 Установить сборку, обновить её, запустить с ней игру и удалить сборку можно в одном окне лаунчера. Лаунчер находит игру на компьютере и может скачать сборку с GitHub. О новой версии сборки лаунчер сообщает сам, а себя обновляет отдельно от сборки. Отчёт для автора сборки игрок собирает прямо из меню игры.
 
 <p align="center">
-  <a href="https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/latest/download/KrinikConanLauncher.exe"><img src="art/buttons/download_ru.webp" alt="Скачать лаунчер KrinikConanLauncher.exe" width="420"></a>
+  <a href="https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/download/launcher-v1.2.1/KrinikConanLauncher.exe"><img src="art/buttons/download_ru.webp" alt="Скачать лаунчер KrinikConanLauncher.exe" width="420"></a>
 </p>
 
 
@@ -43,7 +43,7 @@
 
 ### 1.1. О сборке
 
-**[Krinik Mod Pack 0.9.2](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.2) · [Krinik Conan Launcher 1.2.0](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/launcher-v1.2.0)**
+**[Krinik Mod Pack 0.9.2](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.2) · [Krinik Conan Launcher 1.2.1](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/launcher-v1.2.1)**
 
 - Для игры 3.2.0 обновлена таблица характеристик предметов в LegitReligious. Добавлены пути к вступительному ролику, по которым его ищет новая версия игры.
 - Вкладки «Таланты» и «Хар-ки» теперь открывает сама игра. До переноса сборки на 3.2.0 я проверил обе вкладки в игре 3.1.1. Категории талантов переключались мышью и клавишами Shift+Q и Shift+E. После повышения уровня очки появились без перезапуска игры.
@@ -162,13 +162,13 @@
 ### 3.1. Установка лаунчером
 
 1. Убедитесь, что установлена игра Conan Exiles Enhanced 3.2.0 (билд CL-386452).
-2. Скачайте со страницы выпуска сборки на GitHub файл `KrinikConanLauncher.exe` и запустите его из любой папки. Лаунчер сам найдёт игру на компьютере.
+2. Скачайте со страницы лаунчера 1.2.1 на GitHub файл `KrinikConanLauncher.exe` и запустите его из любой папки. Лаунчер сам найдёт игру на компьютере.
 3. Нажмите «Установить сборку». Лаунчер сверит файлы по списку, скачает недостающие, проверит их и установит сборку.
 4. Нажмите «Играть».
 
-Если лаунчер не нашёл игру, нажмите «Указать папку игры» и выберите папку, где лежит `ConanSandbox.exe`. Если связь оборвётся, нажмите «Установить сборку» ещё раз. При обновлении нажмите «Обновить сборку». Если лаунчер уже скачал часть архива и предлагает «Продолжить скачивание», нажмите эту кнопку.
+Если лаунчер не нашёл игру, нажмите «Указать папку игры» и выберите папку, где лежит `ConanSandbox.exe`. После обрыва связи восстановите подключение. Если видите «Проверить ещё раз», нажмите эту кнопку. При первой установке нажмите «Установить сборку» ещё раз. При обновлении нажмите «Обновить сборку». Если лаунчер уже скачал часть архива и предлагает «Продолжить скачивание», нажмите эту кнопку.
 
-Если вы скачали все семь частей архива самостоятельно, положите их в папку с лаунчером. Он установит сборку из этих частей.
+При установке по списку файлов лаунчер 1.2.1 сохраняет незавершённые загрузки в папке `.krinik-downloads` внутри папки игры. Для выпуска без архива достаточно скачать лаунчер. В архив 0.9.2 входит лаунчер 1.2.0. Если установили сборку вручную, нажмите «Обновить лаунчер».
 
 ### 3.2. Установка из архива
 
@@ -254,7 +254,7 @@
 From a single launcher window you can install, update and remove the pack and start the game with it. The launcher finds the game on your computer and can download the pack from GitHub. It tells you when a new version of the pack is out, and it updates itself separately from the pack. You can collect a report for the pack author right from the game menu.
 
 <p align="center">
-  <a href="https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/latest/download/KrinikConanLauncher.exe"><img src="art/buttons/download_en.webp" alt="Download the launcher KrinikConanLauncher.exe" width="420"></a>
+  <a href="https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/download/launcher-v1.2.1/KrinikConanLauncher.exe"><img src="art/buttons/download_en.webp" alt="Download the launcher KrinikConanLauncher.exe" width="420"></a>
 </p>
 
 
@@ -270,7 +270,7 @@ From a single launcher window you can install, update and remove the pack and st
 
 ### 1.1. About the pack
 
-**[Krinik Mod Pack 0.9.2](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.2) · [Krinik Conan Launcher 1.2.0](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/launcher-v1.2.0)**
+**[Krinik Mod Pack 0.9.2](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.2) · [Krinik Conan Launcher 1.2.1](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/launcher-v1.2.1)**
 
 - LegitReligious uses the 3.2.0 item stat table. The pack now supplies the short intro at the paths the game looks up.
 - The game now opens its own Knowledge and Attributes panels. I tested both panels on game version 3.1.1 before porting the pack to 3.2.0. I could switch Knowledge categories with the mouse or Shift+Q and Shift+E. New points appeared after levelling up without restarting the game.
@@ -389,13 +389,13 @@ Use the launcher or download the archive yourself. If you updated the game to 3.
 ### 3.1. Installing with the launcher
 
 1. Make sure Conan Exiles Enhanced 3.2.0 (build CL-386452) is installed.
-2. Download `KrinikConanLauncher.exe` from the pack's release page on GitHub and run it from any folder. The launcher finds the game on your computer by itself.
+2. Download `KrinikConanLauncher.exe` from the launcher 1.2.1 release page on GitHub and run it from any folder. The launcher finds the game on your computer by itself.
 3. Press “Install mod pack” (“Установить сборку” in the Russian window). The launcher checks the file list, downloads and verifies missing files, then installs the pack.
 4. Press “Play”.
 
-If the launcher cannot find the game, press “Choose game folder” and pick the folder that contains `ConanSandbox.exe`. If the connection drops, press “Install mod pack” again. For an interrupted update, press “Update mod pack”. If the launcher has already downloaded part of the archive and offers “Resume download”, use that button.
+If the launcher cannot find the game, press “Choose game folder” and pick the folder that contains `ConanSandbox.exe`. Reconnect after an interruption. If you see “Check again”, click it. For a first installation, press “Install mod pack” again. For an interrupted update, press “Update mod pack”. If the launcher has already downloaded part of the archive and offers “Resume download”, use that button.
 
-If you downloaded all seven archive parts yourself, put them in the same folder as the launcher. It will install the pack from those parts.
+Launcher 1.2.1 keeps partial downloads for file-based installs in `.krinik-downloads` inside the game folder. For a release without an archive, just download the launcher. The 0.9.2 archive includes launcher 1.2.0. After a manual installation, choose Update launcher.
 
 ### 3.2. Installing from the archive
 

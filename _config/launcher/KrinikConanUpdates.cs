@@ -336,6 +336,7 @@ static class Bundle
 
     public static string PackVersion(string here) => Str(Manifest(here), "packVersion") ?? BuildInfo.PackVersion;
     // Версия ИМЕННО из папки, без вшитой запасной: распакованный архив проверяется по себе, а не по exe. null — в папке нет манифеста с версией.
+    public static string LauncherVersionIn(string dir) => Str(Obj(Manifest(dir), "launcher"), "version");
     public static string PackVersionIn(string dir) => Str(Manifest(dir), "packVersion");
     public static string GameVersion(string here) => Str(Obj(Manifest(here), "launcher"), "gameVersion") ?? BuildInfo.GameVersion;
     // Так же без вшитой запасной: игра, для которой собрана сборка в этой папке (папка Krinik_* в игре, Games.InstalledVersion). null — манифест её не называет.
@@ -343,6 +344,40 @@ static class Bundle
     public static string GameNotes(string here) => Str(Obj(Manifest(here), "launcher"), "gameNotes") ?? BuildInfo.GameNotes;
     // Руководство экспорт кладёт в корень архива под его собственным именем — берём имя файла из пути манифеста.
     public static string GuidePdf(string here) => Str(Manifest(here), "guide") is string g ? Path.GetFileName(g.Replace('/', '\\')) : BuildInfo.GuidePdf;
+    // Check deployment inputs before replacing a bundle or running its installer.
+    public static string MissingInput(string here)
+    {
+        var pack = Manifest(here);
+        string template = Str(Obj(pack, "uninstall"), "template");
+        if (template == null || !pack.TryGetValue("mods", out var value) || !(value is object[] mods) || mods.Length == 0)
+            return "pack/modpack.json";
+        if (!File.Exists(Delta.Target(here, "pack/" + template))) return "pack/" + template;
+        foreach (var item in mods)
+        {
+            var mod = item as Dictionary<string, object>;
+            if (mod == null) return "pack/modpack.json";
+            if (mod.TryGetValue("enabled", out var enabled) && false.Equals(enabled)) continue;
+            string folder = Str(Obj(mod, "source"), "folder");
+            if (folder == null) return "pack/modpack.json";
+            string source = "pack/" + folder;
+            string directory = Delta.Target(here, source);
+            if (!Directory.Exists(directory)) return source;
+            if (string.Equals(Str(mod, "kind"), "pak", StringComparison.OrdinalIgnoreCase) &&
+                !Array.Exists(Directory.GetFiles(directory, "*.pak", SearchOption.AllDirectories),
+                    file => string.Equals(Path.GetExtension(file), ".pak", StringComparison.OrdinalIgnoreCase)))
+                return source + "/*.pak";
+            if (mod.TryGetValue("install", out var entries) && entries is object[] rules)
+                foreach (var rule in rules)
+                {
+                    var from = Str(rule as Dictionary<string, object>, "from");
+                    if (from == null) continue;
+                    string path = source + "/" + from, full = Delta.Target(here, path);
+                    if (!File.Exists(full) && !Directory.Exists(full)) return path;
+                }
+        }
+        return null;
+    }
+
     public static string UninstallCmd(string here) => Str(Obj(Manifest(here), "uninstall"), "cmd") ?? BuildInfo.UninstallCmd;
 }
 
@@ -553,9 +588,11 @@ static class SelfUpdate
     // Работает в фоне. null — новый лаунчер запущен; иначе — текст для игрока, прежний лаунчер остаётся на месте. Ход — в job (полоса окна).
     public static string Run(Feed.Release release, Job job)
     {
-        var asset = release.Assets.Find(a => string.Equals(a.Name, ASSET, StringComparison.OrdinalIgnoreCase));
+        string versioned = "KrinikConanLauncher_" + release.Number + ".exe";
+        var asset = release.Assets.Find(a => string.Equals(a.Name, versioned, StringComparison.OrdinalIgnoreCase))
+                 ?? release.Assets.Find(a => string.Equals(a.Name, ASSET, StringComparison.OrdinalIgnoreCase));
         if (asset == null) return Ui.F("s.no.asset", release.Number, ASSET);
-        if (asset.Sha256.Length == 0) return Ui.F("s.no.digest", ASSET);
+        if (asset.Sha256.Length == 0) return Ui.F("s.no.digest", asset.Name);
         string self = Application.ExecutablePath, fresh = self + NEW, old = self + OLD;
         // Возврат на прежний лаунчер встал на полпути (keepOld): .old — единственный запасной, его нельзя стирать ради ещё одного нового лаунчера, который
         // ничем себя не доказал (судья, круг 3, R2). Сначала нужен перезапуск: следующий запуск попробует вернуть прежний. [NOT-TESTED]
@@ -852,7 +889,7 @@ sealed class BuildUpdate
                     // именем) считаются свободным местом; сами папки уходят только после «Да»: при «Нет» скачанное по списку остаётся для следующей
                     // попытки (круг 4, находка 3). Удаляются имена, байты прежней сборки остаются у её имён.
                     long reclaim = 0;
-                    foreach (var dir in Directory.GetDirectories(GameDir, "Krinik_*" + Delta.STAGING)) if (Delta.Owned(dir)) reclaim += Delta.OwnBytes(dir);
+                    foreach (var dir in Delta.StagingDirs(GameDir)) reclaim += Delta.OwnBytes(dir);
                     ReadFree();
                     long need = (Beside ? 0 : Total - Have) + Total + (Installed ? 0 : Total) + RESERVE;
                     if (FreeKnown && Free + reclaim < need) return Ui.F("box.space", Path.GetPathRoot(GameDir).TrimEnd('\\'), Ui.Size(need), Ui.Size(Free + reclaim));
@@ -952,7 +989,7 @@ sealed class BuildUpdate
     // <корень>.staging → метка «распаковано целиком» → переименование. Дальше Run ставит сборку тем же установщиком, что и после архива. [NOT-TESTED]
     string RunByManifest(Job job, Func<bool> cancelled, string press, Func<long, int, bool, bool> confirm)
     {
-        string staging = BundleDir + Delta.STAGING, dl = Path.Combine(staging, Delta.DL), file = Path.Combine(dl, Delta.MANIFEST);
+        string staging = Delta.StagingFor(GameDir, Stem), dl = Path.Combine(staging, Delta.DL), file = Path.Combine(dl, Delta.MANIFEST);
         Delta.BeginStaging(staging);
         Directory.CreateDirectory(dl);
         // Две попытки, как у каждого ассета: дайджест считает GitHub, и несовпадение означает порчу при передаче (судья 2026-11-21, круг 2: слово «дважды»
@@ -982,11 +1019,11 @@ sealed class BuildUpdate
         if (bad != null) return Unusable(staging, dl, file, bad);
         // Папка этой версии без метки «распаковано целиком» (попытка по архиву) — тоже прежняя сборка: её годные файлы сверка возьмёт ссылками, а сама
         // папка уходит только после сборки .staging, не до вопроса игроку (судья, R6). [NOT-TESTED]
-        var plan = Delta.MakePlan(m, GameDir, staging, Here, job, cancelled);
         // Каждый ассет плана — до вопроса и до первого скачивания: есть в выпуске, того же размера, его дайджест GitHub равен хешу списка. Иначе ни одно
         // скачивание не сойдётся, а сверка внутри цикла скачивания тратила всё, что скачано до этого ассета, и второй вопрос игроку (судья, круг 4, находка 2).
-        string unfit = Delta.UnfitAsset(plan, Release);
+        string unfit = Delta.UnfitAsset(m, Release);
         if (unfit != null) return Unusable(staging, dl, file, unfit);
+        var plan = Delta.MakePlan(m, GameDir, staging, Here, job, cancelled);
         // Скачанное прошлой остановленной попыткой лежит в .dl и докачивается: вопрос игроку называет остаток.
         long have = 0;
         foreach (var u in plan.Units.Values) { var f = new FileInfo(Path.Combine(dl, u.Asset)); if (f.Exists) have += Math.Min(f.Length, u.Size); }
@@ -1016,6 +1053,25 @@ sealed class BuildUpdate
         try { Delta.Assemble(plan, Release, staging, job, cancelled, press); }
         catch (Delta.Mismatch ex) { return Unusable(staging, dl, file, ex.Message); }
         catch (WebException ex) when (!NetFailure(ex)) { Feed.CloseResponse(ex); return Unusable(staging, dl, file, Ui.F("u.failed", ex.Message)); }
+        Bundle.Forget(staging);
+        string stagedVersion = Bundle.PackVersionIn(staging);
+        if (Feed.ParseVersion(stagedVersion) != Release.Number)
+            return Unusable(staging, dl, file, Ui.F("u.wrong.version", Release.Number, stagedVersion ?? "?"));
+        var missing = Bundle.MissingInput(staging);
+        if (missing != null) return Unusable(staging, dl, file, Ui.F("u.delta.missing", Release.Number, missing));
+        // The installer creates its shortcut here. Replace the directory entry, never write through a link to a previous pack.
+        if (Feed.Newer(Feed.ParseVersion(BuildInfo.LauncherVersion), Bundle.LauncherVersionIn(staging)))
+        {
+            string target = Path.Combine(staging, "KrinikConanLauncher.exe");
+            string temp = target + "." + Guid.NewGuid().ToString("N");
+            try
+            {
+                File.Copy(Application.ExecutablePath, temp);
+                File.Replace(temp, target, null);
+                MetalWindow.Log("Сохранён лаунчер " + BuildInfo.LauncherVersion);
+            }
+            finally { if (File.Exists(temp)) File.Delete(temp); }
+        }
         string marker = Path.Combine(staging, "pack", ".krinik_unpacked");
         Directory.CreateDirectory(Path.GetDirectoryName(marker));
         File.WriteAllText(marker, MarkerText);
@@ -1170,6 +1226,8 @@ sealed class BuildUpdate
             UseShellExecute = false, WorkingDirectory = BundleDir, CreateNoWindow = true,
             RedirectStandardOutput = true, RedirectStandardError = true, RedirectStandardInput = true
         };
+        // Windows PowerShell must load its own Utility module even when a PowerShell 7 parent launched us.
+        psi.EnvironmentVariables.Remove("PSModulePath");
         MetalWindow.Log("запускаю " + psi.FileName + " " + psi.Arguments);
         using (var p = Process.Start(psi))
         {

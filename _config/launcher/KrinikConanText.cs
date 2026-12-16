@@ -218,8 +218,8 @@ static class Ui
         S("u.no.game", "Игра не найдена: укажите папку игры.", "The game was not found: choose the game folder.");
         S("u.never", "Эта папка игры записана в список запретных папок лаунчера (never.txt), и лаунчер не ставит в неё сборку.",
                      "This game folder is on the launcher's list of forbidden folders (never.txt), and the launcher does not install the mod pack into it.");
-        S("u.no.archive", "В выпуске {0} нет полного архива сборки с контрольными суммами. Скачайте сборку со страницы выпуска.",
-                          "Release {0} has no complete mod pack archive with checksums. Download the mod pack from the release page.");
+        S("u.no.archive", "В выпуске {0} нет списка файлов или полного архива с контрольными суммами. Перезапустите лаунчер позже.",
+                          "Release {0} has neither a usable file list nor a complete archive with checksums. Restart the launcher later.");
         S("u.over.self", "Сборка {0} распаковалась бы поверх папки, из которой запущен лаунчер. Скачайте её со страницы выпуска.",
                          "Mod pack {0} would unpack over the folder the launcher runs from. Download it from the release page.");
         // --- обновление по списку файлов выпуска (KrinikConanDelta.cs, KUMM plans/57 фаза 6)
@@ -233,16 +233,16 @@ static class Ui
                            "Остальные файлы лаунчер возьмёт из прежней сборки.{4}\nИгру на время обновления закройте.",
                            "Update the mod pack from {3} to {0}?\n\nThe launcher compared the files of the previous mod pack with the file list of the new release. " +
                            "It needs to download {1} ({2} files). The launcher takes the other files from the previous mod pack.{4}\nClose the game for the time of the update.");
-        S("u.delta.missing", "В выпуске {0} нет файла {1}, который назван в списке файлов этого выпуска. Скачайте сборку со страницы выпуска.",
-                             "Release {0} lacks the file {1} named in the file list of this release. Download the mod pack from the release page.");
-        S("u.delta.differs", "В выпуске {0} файл {1} не совпадает со своей записью в списке файлов. Скачайте сборку со страницы выпуска.",
-                             "In release {0} the file {1} does not match its entry in the file list. Download the mod pack from the release page.");
+        S("u.delta.missing", "В выпуске {0} нет файла {1}, который назван в списке файлов этого выпуска. Перезапустите лаунчер позже, чтобы проверить выпуск ещё раз.",
+                             "Release {0} lacks the file {1} named in the file list of this release. Restart the launcher later to check the release again.");
+        S("u.delta.differs", "В выпуске {0} файл {1} не совпадает со своей записью в списке файлов. Перезапустите лаунчер позже, чтобы проверить выпуск ещё раз.",
+                             "In release {0} the file {1} does not match its entry in the file list. Restart the launcher later to check the release again.");
         S("u.delta.twice", "Файл {0} дважды скачался с ошибкой. Проверьте сеть и нажмите «{1}» ещё раз.",
                            "The file {0} downloaded with an error twice. Check the network and press «{1}» again.");
-        S("u.delta.bad.list", "Лаунчер не смог прочитать список файлов выпуска {0}. Скачайте сборку со страницы выпуска.",
-                              "The launcher could not read the file list of release {0}. Download the mod pack from the release page.");
-        S("u.delta.root", "Список файлов выпуска {0} называет папку сборки {1}, которая не подходит к номеру этого выпуска. Скачайте сборку со страницы выпуска.",
-                          "The file list of release {0} names the mod pack folder {1}, which does not fit the number of this release. Download the mod pack from the release page.");
+        S("u.delta.bad.list", "Лаунчер не смог прочитать список файлов выпуска {0}. Перезапустите лаунчер позже, чтобы проверить выпуск ещё раз.",
+                              "The launcher could not read the file list of release {0}. Restart the launcher later to check the release again.");
+        S("u.delta.root", "Список файлов выпуска {0} называет папку сборки {1}, которая не подходит к номеру этого выпуска. Перезапустите лаунчер позже, чтобы проверить выпуск ещё раз.",
+                          "The file list of release {0} names the mod pack folder {1}, which does not fit the number of this release. Restart the launcher later to check the release again.");
         // Причины для u.failed — продолжение фразы после двоеточия, со строчной буквы.
         S("u.delta.path", "в списке файлов выпуска путь файла {0} ведёт за пределы папки сборки", "in the file list of the release the path of the file {0} leads outside the mod pack folder");
         S("u.delta.bad","контрольная сумма файла {0} новой сборки не совпала с указанной в списке файлов выпуска",

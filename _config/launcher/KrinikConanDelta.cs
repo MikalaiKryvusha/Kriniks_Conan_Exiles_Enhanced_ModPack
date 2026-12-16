@@ -115,6 +115,8 @@ static class Delta
             m.Total += e.Size;
             m.Files.Add(e);
         }
+        foreach (var required in new[] { "install.ps1", "Deploy-ModPack.ps1", "pack/modpack.json", "KrinikConanLauncher.exe" })
+            if (!seen.Contains(required)) throw new InvalidDataException("manifest: missing " + required);
         return m;
     }
 
@@ -271,12 +273,12 @@ static class Delta
         var dirs = new List<string>();
         foreach (var dir in Directory.GetDirectories(gameDir))
         {
-            string name = Path.GetFileName(dir), bare = name.EndsWith(STAGING, StringComparison.OrdinalIgnoreCase) ? name.Substring(0, name.Length - STAGING.Length) : name;
-            if (!ROOT.IsMatch(bare) || name.EndsWith("_parts", StringComparison.OrdinalIgnoreCase)) continue;
-            if (SameDir(dir, staging) || (File.GetAttributes(dir) & FileAttributes.ReparsePoint) != 0) continue;
-            if (bare == name ? !IsBundle(dir) : !Owned(dir)) continue;
-            dirs.Add(dir);
+            string name = Path.GetFileName(dir);
+            if (!ROOT.IsMatch(name) || name.EndsWith("_parts", StringComparison.OrdinalIgnoreCase)) continue;
+            if ((File.GetAttributes(dir) & FileAttributes.ReparsePoint) == 0 && IsBundle(dir)) dirs.Add(dir);
         }
+        foreach (var dir in StagingDirs(gameDir))
+            if (!SameDir(dir, staging)) dirs.Add(dir);
         // Сборка, из которой запущен лаунчер, может лежать вне папки игры: игрок распаковал архив в другое место и поставил сборку оттуда. Она тоже прежняя
         // сборка (судья 2026-11-21, круг 2, R6). Только папка сборки (install.ps1 и pack\modpack.json), не папка с одним лаунчером, и не папка, внутри
         // которой лежит сама игра. [NOT-TESTED]
@@ -335,9 +337,7 @@ static class Delta
             if (staged.TryGetValue(e.Path, out var have) && have == e.Sha256) { plan.Keep.Add(e); continue; }
             if (seeds.TryGetValue(e.Sha256, out var src)) { plan.Seed[e] = src; continue; }
             plan.Fetch.Add(e);
-            if (e.Asset != null) plan.Units[e.Asset] = new Unit { Asset = e.Asset, Size = e.Size, Sha256 = e.Sha256 };
-            else if (e.Group != null) plan.Units[e.Group] = m.Groups[e.Group];
-            else foreach (var p in e.Parts) plan.Units[p.Asset] = p;
+            foreach (var unit in UnitsOf(m, e)) plan.Units[unit.Asset] = unit;
         }
         // Одна проба на папку-источник: из папки без ссылок файлы копируются, их место и время входят в расчёт (R3).
         var canLink = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
@@ -402,10 +402,25 @@ static class Delta
 
     // Ассет плана, который выпуск не даст таким, как в списке: нет в выпуске, другой размер, адрес не http, дайджест GitHub не равен хешу списка (ассет
     // перевыложен после списка). null — все годны. Зовётся до вопроса игроку (BuildUpdate.RunByManifest); Assemble повторяет проверку у каждого ассета.
-    public static string UnfitAsset(Plan p, Feed.Release release)
+    static IEnumerable<Unit> UnitsOf(Manifest m, Entry e)
     {
-        foreach (var u in p.Units.Values)
+        if (e.Asset != null) yield return new Unit { Asset = e.Asset, Size = e.Size, Sha256 = e.Sha256 };
+        else if (e.Group != null) yield return m.Groups[e.Group];
+        else foreach (var part in e.Parts) yield return part;
+    }
+
+    public static string UnfitAsset(Manifest manifest, Feed.Release release)
+    {
+        var seen = new Dictionary<string, Unit>(StringComparer.Ordinal);
+        foreach (var entry in manifest.Files)
+        foreach (var u in UnitsOf(manifest, entry))
         {
+            if (seen.TryGetValue(u.Asset, out var previous))
+            {
+                if (previous.Size != u.Size || previous.Sha256 != u.Sha256) return Ui.F("u.delta.differs", release.Number, u.Asset);
+                continue;
+            }
+            seen.Add(u.Asset, u);
             var a = release.Assets.Find(x => x.Name == u.Asset);
             if (a == null || a.Size != u.Size || !a.Url.StartsWith("http", StringComparison.OrdinalIgnoreCase)) return Ui.F("u.delta.missing", release.Number, u.Asset);
             if (a.Sha256.Length > 0 && a.Sha256 != u.Sha256) return Ui.F("u.delta.differs", release.Number, u.Asset);
@@ -575,10 +590,39 @@ static class Delta
         }
     }
 
+    // Keep an interrupted 1.2.0 transfer resumable. New transfers have a dedicated directory.
+    static string DownloadRoot(string gameDir) => Path.Combine(gameDir, ".krinik-downloads");
+
+    public static string StagingFor(string gameDir, string stem)
+    {
+        string name = stem + STAGING, legacy = Path.Combine(gameDir, name);
+        string root = DownloadRoot(gameDir), current = Path.Combine(root, name);
+        Directory.CreateDirectory(root);
+        if ((File.GetAttributes(root) & FileAttributes.ReparsePoint) != 0)
+            throw new IOException(Ui.F("u.delta.path", root));
+        if (!Directory.Exists(current) && Directory.Exists(legacy) && Owned(legacy))
+            MoveDir(legacy, current);
+        return current;
+    }
+
+    public static IEnumerable<string> StagingDirs(string gameDir)
+    {
+        foreach (string root in new[] { gameDir, DownloadRoot(gameDir) })
+        {
+            if (!Directory.Exists(root) || (File.GetAttributes(root) & FileAttributes.ReparsePoint) != 0) continue;
+            foreach (var dir in Directory.GetDirectories(root, "Krinik_*" + STAGING))
+            {
+                string name = Path.GetFileName(dir);
+                if (name.EndsWith(STAGING, StringComparison.OrdinalIgnoreCase) &&
+                    ROOT.IsMatch(name.Substring(0, name.Length - STAGING.Length)) && Owned(dir)) yield return dir;
+            }
+        }
+    }
+
     public static void ForgetOtherStaging(string gameDir, string keep)
     {
-        foreach (var dir in Directory.GetDirectories(gameDir, "Krinik_*" + STAGING))
-            if ((keep == null || !SameDir(dir, keep)) && Owned(dir))
+        foreach (var dir in StagingDirs(gameDir))
+            if (keep == null || !SameDir(dir, keep))
                 try { DeleteDir(dir); MetalWindow.Log("убрана папка прежней попытки обновления: " + dir); }
                 catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { MetalWindow.Log("папка прежней попытки осталась: " + ex.Message); }
     }

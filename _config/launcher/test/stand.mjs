@@ -53,6 +53,7 @@ function pack(version, mods) {
   copyFileSync(launcher, path.join(dir, 'KrinikConanLauncher.exe'))
   copyFileSync(UNINSTALL_TEMPLATE, path.join(dir, 'uninstall.cmd'))
   writeFileSync(path.join(dir, 'modpack.json'), JSON.stringify({
+    ...(process.env.STAND_INCLUDED ? { launcher: { version: '1.2.0' } } : {}),
     packName: 'Krinik fixture pack', builtFor: 'fixture', gameExe: 'ConanSandbox.exe', packVersion: version,
     uninstall: { cmd: 'uninstall_krinik_build.cmd', template: 'uninstall.cmd' },
     shortcut: { name: 'Krinik fixture', target: 'KrinikConanLauncher.exe' },
@@ -90,7 +91,8 @@ const NEW = pack(LATEST, SKIP
   : NEWMODS)
 // A real release's launcher differs from the previous one (BuildInfo.PackVersion is baked into it); the stand copies one exe into both packs, so the delta
 // stand marks the new copy (bytes after the PE image run unchanged) — otherwise the new bundle's exe would be a hardlink of the running old one (judge R11).
-if (DELTA) appendFileSync(path.join(NEW, 'KrinikConanLauncher.exe'), Buffer.from(`\nKrinik delta stand ${LATEST}\n`))
+if (process.env.STAND_INCLUDED) copyFileSync(process.env.STAND_INCLUDED, path.join(NEW, 'KrinikConanLauncher.exe'))
+else if (DELTA) appendFileSync(path.join(NEW, 'KrinikConanLauncher.exe'), Buffer.from(`\nKrinik delta stand ${LATEST}\n`))
 if (MID) appendFileSync(path.join(MID, 'KrinikConanLauncher.exe'), Buffer.from('\nKrinik delta stand 1.0.1\n'))
 // --broken (case B4): build 1.0.1 checks a file it does not ship — its deploy ends with exit 1, yet writes the uninstaller (the judge's finding 2).
 if (args.includes('--broken')) {

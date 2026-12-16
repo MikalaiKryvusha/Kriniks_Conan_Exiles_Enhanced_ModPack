@@ -35,6 +35,7 @@ const children = []
 process.on('exit', () => children.forEach(killPid))
 
 function feed(args) {
+  if (process.env.STAND_GAME) args = [...args, '--game', process.env.STAND_GAME]
   const port = 20000 + Math.floor(Math.random() * 20000)
   const log = path.join(TMP, `feed_${mode}.log`)
   const p = spawn('node', [path.join(HERE, 'feed.mjs'), '--port', String(port), '--log', log, ...args], { stdio: 'ignore' })
@@ -126,10 +127,11 @@ async function main() {
     const dir = path.resolve(a1), exe = path.join(dir, 'KrinikConanLauncher.exe'), fresh = path.resolve(a2)
     TMP = path.join(dir, 'tmp'); mkdirSync(TMP, { recursive: true }); writeFileSync(LOG(), '')
     const before = sha(exe), target = sha(fresh)
-    const f = feed(['--launcher', '1.0.1', '--exe', fresh, ...(flag('--forge') ? ['--forge'] : [])])
+    const from = process.env.STAND_FROM || '1.0.0', to = process.env.STAND_TO || '1.0.1'
+    const f = feed(['--launcher', to, '--exe', fresh, ...(flag('--forge') ? ['--forge'] : [])])
     if (!await ready(f.url)) { check(false, 'the test feed came up', 'no answer on /ready'); return }
     const pid = launch(exe, { KRINIK_LAUNCHER_FEED: f.url, ...(flag('--quick') ? SLOW_SETTLE : {}) })
-    check(!!await until(() => /лаунчер 1\.0\.1 \(у нас 1\.0\.0\)/.test(logText()), 15000), 'the plate saw launcher 1.0.1', logText().trim().split('\n').pop())
+    check(!!await until(() => logText().includes('лаунчер ' + to + ' (у нас ' + from + ')'), 15000), 'the plate saw launcher ' + to, logText().trim().split('\n').pop())
     click(pid, 'Обновить лаунчер')
     // --hang (case L6, epic 55 B7): the asset starts and never shows a window nor exits — after 30 s the old launcher kills it and puts itself back.
     if (flag('--hang')) {
@@ -197,7 +199,7 @@ async function main() {
       return
     }
     const swapped = await until(() => existsSync(exe) && sha(exe) === target, 20000)
-    check(!!swapped, 'the exe is the 1.0.1 build (SHA-256 = asset)', sha(exe).slice(0, 12) + ' vs ' + target.slice(0, 12))
+    check(!!swapped, 'the exe is the ' + to + ' build (SHA-256 = asset)', sha(exe).slice(0, 12) + ' vs ' + target.slice(0, 12))
     const newPid = await until(() => pidOf(exe, pid), 15000)
     check(!!newPid && newPid !== pid, 'a new launcher process runs from the same path', `pid ${newPid} (old ${pid})`)
     // Since epic 55 B2 the old launcher leaves only after the new one signalled «alive» (3 s after its window), and .old stays until the new one's
@@ -205,7 +207,7 @@ async function main() {
     check(!!await until(() => !alive(pid), 40000), 'the old launcher exits after the new one signalled', `old pid ${pid}`)
     check(/окно живо — сигнал прежнему лаунчеру/.test(logText()), 'the new launcher signalled «alive»', (logText().match(/окно живо.*/g) || ['no line']).pop())
     check(existsSync(exe + '.old'), 'the .old exe is KEPT after the first start', readdirSync(dir).join(', '))
-    check(/лаунчер обновлён до 1\.0\.1/.test(logText()), 'the log tells the swap', '')
+    check(logText().includes('лаунчер обновлён до ' + to), 'the log tells the swap', '')
     if (newPid) { children.push(newPid); killPid(newPid) }
     const second = launch(exe, { KRINIK_LAUNCHER_FEED: f.url })
     check(!!await until(() => !existsSync(exe + '.old'), 20000), 'the second ordinary start removes .old (commit)', readdirSync(dir).join(', '))
@@ -353,10 +355,11 @@ async function main() {
     const same = by('same.pak'), change = by('change.pak'), huge = by('huge.pak')
     const unitSize = n => { for (const e of man.files) { if (e.asset === n) return e.size; for (const p of e.parts || []) if (p.asset === n) return p.size }
       const g = (man.groups || []).find(x => x.asset === n); return g ? g.size : -1 }
-    const nb = path.join(st.game, st.stem), staging = nb + '.staging'
+    const nb = path.join(st.game, st.stem), download = path.join(st.game, '.krinik-downloads')
+    const staging = path.join(download, st.stem + '.staging')
     const a = path.join(st.game, 'Mods', 'ModA', 'a.txt'), b = path.join(st.game, 'Mods', 'ModB', 'b.txt')
     const aText = () => existsSync(a) ? readFileSync(a, 'utf8').trim() : 'missing'
-    const stagings = () => readdirSync(st.game).filter(n => /\.staging$/i.test(n))
+    const stagings = () => [st.game, download].filter(existsSync).flatMap(d => readdirSync(d)).filter(n => /\.staging$/i.test(n))
     // «Нужно скачать 7,1 МБ» → 7.1 (MB): the stop-and-resume case compares the two boxes.
     const mbOf = s => { const m = /Нужно скачать ([\d\s ,]+) (Б|КБ|МБ|ГБ)/.exec(s || ''); if (!m) return NaN
       return Number(m[1].replace(/[\s ]/g, '').replace(',', '.')) * { Б: 1 / 1048576, КБ: 1 / 1024, МБ: 1, ГБ: 1024 }[m[2]] }
@@ -422,10 +425,18 @@ async function main() {
       check(existsSync(journal) && existsSync(uninstaller), 'D4b the install wrote its journal and its uninstaller', `journal ${existsSync(journal)}, uninstaller ${existsSync(uninstaller)}`)
       check(stagings().length === 0, 'D4b no staging folder is left', stagings().join(', ') || 'none')
       const newPid0 = await until(() => pidOf(path.join(nb, 'KrinikConanLauncher.exe')), 15000)
+      if (process.env.STAND_INCLUDED) {
+        const installed = path.join(nb, 'KrinikConanLauncher.exe')
+        check(!!newPid0 && sha(installed) === sha(solo) && sha(installed) !== sha(process.env.STAND_INCLUDED), 'the installed launcher stays current', sha(installed))
+        const shortcut = path.join(st.desk, 'Krinik fixture.lnk')
+        const target = execFileSync('powershell', ['-NoProfile', '-Command', "(New-Object -ComObject WScript.Shell).CreateShortcut($env:TEST_SHORTCUT).TargetPath"],
+          { env: { ...process.env, TEST_SHORTCUT: shortcut }, encoding: 'utf8' }).trim()
+        check(target.toLowerCase() === installed.toLowerCase(), 'the desktop shortcut targets the current launcher', target)
+      }
       if (newPid0) killPid(newPid0)
       killPid(pid); killPid(f0.pid)
       await until(() => !alive(pid), 10000)
-      if (flag('--leftover')) return
+      if (flag('--leftover') || process.env.STAND_INCLUDED) return
       // D4a: repeat the same manifest-only feed after a damaged unpack.
       const damaged = flag('--repair')
       const unrelated = path.join(st.game, 'Krinik_notes.staging')
@@ -506,6 +517,42 @@ async function main() {
 
     // D5c (--digest-off, with the volumes; judge round 3, RISK 1): GitHub's digest of the changed pak differs from the manifest (the asset was re-uploaded after
     // the list) — no download can match, so the launcher goes to the volumes at once and never asks for that asset.
+    if (flag('--empty') || flag('--no-template')) {
+      const original = readFileSync(mf)
+      const withoutTemplate = flag('--no-template')
+      const files = withoutTemplate ? man.files.filter(e => e.path !== 'pack/uninstall.cmd') : []
+      if (withoutTemplate && files.length !== man.files.length - 1) throw Error('missing fixture template')
+      writeFileSync(mf, JSON.stringify({ ...man, files }))
+      try {
+        const f = feed(['--build', '1.0.1', '--assets', st.assets])
+        if (!await ready(f.url)) throw Error('test feed offline')
+        const pid = launch(exe, { KRINIK_LAUNCHER_FEED: f.url, KUMM_DESKTOP_DIR: st.desk })
+        if (!await until(() => PLATE.test(logText()), 15000)) throw Error('missing release')
+        click(pid, 'Обновить сборку')
+        const box = dialog(pid, withoutTemplate ? '6' : 'first', 60)
+        const message = withoutTemplate && box.includes('Нужно скачать') ? dialog(pid, 'first', 60) : box
+        check(message.includes(withoutTemplate ? 'pack/uninstall.cmd' : 'список файлов') && !existsSync(nb) && aText() === 'mod A 1.0.0', 'incomplete manifest refused before publication', message)
+        killPid(pid)
+      } finally { writeFileSync(mf, original) }
+      return
+    }
+    if (flag('--missing')) {
+      const file = path.join(st.assets, change.asset), backup = path.join(W, 'withheld.pak')
+      renameSync(file, backup)
+      try {
+        const f = feed(['--build', '1.0.1', '--assets', st.assets])
+        if (!await ready(f.url)) throw Error('test feed offline')
+        const pid = launch(exe, { KRINIK_LAUNCHER_FEED: f.url, KUMM_DESKTOP_DIR: st.desk })
+        if (!await until(() => PLATE.test(logText()), 15000)) throw Error('missing release')
+        click(pid, 'Обновить сборку')
+        const box = dialog(pid, 'first', 60)
+        check(box.includes(change.asset) && box.includes('Перезапустите лаунчер'), 'missing asset named with retry instructions', box)
+        check(asked().join() === 'manifest.json' && aText() === 'mod A 1.0.0', 'incomplete file list leaves installed build intact', asked().join())
+        killPid(pid)
+      } finally { renameSync(backup, file) }
+      writeFileSync(feedLog, ''); writeFileSync(LOG(), '')
+      // Continue through the normal update on the repaired feed.
+    }
     if (flag('--digest-off')) {
       const f5 = feed(['--build', '1.0.1', '--assets', st.assets, '--parts', st.parts, '--digest-off', 'change.pak'])
       if (!await ready(f5.url)) { check(false, 'the test feed came up', 'no answer on /ready'); return }
@@ -536,6 +583,9 @@ async function main() {
     if (!await ready(f.url)) { check(false, 'the test feed came up', 'no answer on /ready'); return }
     const env = { KRINIK_LAUNCHER_FEED: f.url, KUMM_DESKTOP_DIR: st.desk, ...(flag('--nolinks') ? { KRINIK_LAUNCHER_NO_HARDLINKS: '1' } : {}),
       ...(flag('--outside') ? { KRINIK_LAUNCHER_SEARCH_ROOTS: W } : {}) }
+    const legacy = process.env.STAND_OLD_LAUNCHER
+    if (legacy && !flag('--stop')) throw Error('STAND_OLD_LAUNCHER requires --stop')
+    if (legacy) { copyFileSync(exe, path.join(W, 'new.exe')); copyFileSync(legacy, exe) }
     let pid = launch(exe, env)
     // D8: a launcher outside the game folder searches the drives first, and the feed line is logged before the game is chosen («для этой игры —», first
     // run 2026-11-21 12:23) — the case waits for the chosen game and the update screen instead.
@@ -609,14 +659,17 @@ async function main() {
     }
     // D3 (--stop, plan 57 phase 6 criterion 4): the launcher is killed by PID in the feed's pause inside the first asset — a half file stays in
     // <bundle>.staging\.dl and the old bundle is untouched; the second start names what is left, asks for the rest by Range and finishes.
-    let half = null
+    let half = null, resumedBytes = 0
     if (flag('--stop')) {
       half = await until(() => asked().find(n => n !== 'manifest.json'), 60000, 100)
       await wait(1500)
       killPid(pid)
       await until(() => !alive(pid), 10000)
-      const part = half ? path.join(staging, '.dl', half) : ''
+      const part = half ? path.join(legacy ? nb + '.staging' : staging, '.dl', half) : ''
+      if (legacy) copyFileSync(path.join(W, 'new.exe'), exe)
+      else check(!existsSync(nb + '.staging'), 'no staging in game root', staging)
       const got = part && existsSync(part) ? statSync(part).size : -1
+      resumedBytes = got
       check(got > 0 && got < unitSize(half), 'D3 the kill left a half asset in the staging folder', `${half}: ${got} of ${unitSize(half)} B`)
       check(JSON.stringify(sums()) === JSON.stringify(oldSums), 'D3 the old bundle is untouched after the kill', sums().map(s => s.slice(0, 8)).join(' '))
       check(aText() === 'mod A 1.0.0', 'D3 the game keeps build 1.0.0 after the kill', aText())
@@ -653,7 +706,7 @@ async function main() {
     const space = /скачать (\d+) Б, переписать (\d+) Б/.exec(logText())
     const [dlB, rwB] = space ? [Number(space[1]), Number(space[2])] : [NaN, NaN]
     if (flag('--nolinks')) check(rwB >= change.size + huge.size, 'D7 without links the space check counts the asset copies too', space ? space[0] : 'no space line')
-    else check(rwB < dlB && rwB >= huge.size, 'the space check counts as rewritten only the joined parts and the group, not the linked asset', space ? space[0] : 'no space line')
+    else check(rwB < dlB + resumedBytes && rwB >= huge.size, 'the space check counts as rewritten only the joined parts and the group, not the linked asset', space ? space[0] : 'no space line')
     for (const e of [same, change, huge]) {
       const g = path.join(st.game, 'Mods', 'ModA', path.basename(e.path))
       check(existsSync(g) && sha(g) === e.sha256, `the game's ${path.basename(e.path)} is the 1.0.1 file`, existsSync(g) ? sha(g).slice(0, 16) : 'missing')
@@ -671,7 +724,7 @@ async function main() {
       // judge R11: the SAME file as the old bundle's (one file id), not merely «some second link»
       check(ino(newSame) !== -1n && ino(newSame) === ino(oldSame), 'the new bundle\'s unchanged pak IS the old bundle\'s file (one file id)', `${ino(newSame)} vs ${ino(oldSame)}`)
     }
-    check(!existsSync(staging), 'the staging folder is gone (renamed into the bundle)', '')
+    check(!existsSync(staging) && !existsSync(nb + '.staging'), 'the staging folder is gone (renamed into the bundle)', '')
     check(JSON.stringify(sums()) === JSON.stringify(oldSums), 'the old bundle\'s files are untouched', sums().map(s => s.slice(0, 8)).join(' '))
     const newPid = await until(() => pidOf(path.join(nb, 'KrinikConanLauncher.exe')), 15000)
     check(!!newPid, 'the new bundle\'s launcher runs', `pid ${newPid}`)
