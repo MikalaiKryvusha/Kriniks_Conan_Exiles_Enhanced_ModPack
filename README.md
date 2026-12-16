@@ -46,17 +46,17 @@
 **[Krinik Mod Pack 0.9.2](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.2) · [Krinik Conan Launcher 1.2.0](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/launcher-v1.2.0)**
 
 - Для игры 3.2.0 обновлена таблица характеристик предметов в LegitReligious. Добавлены пути к вступительному ролику, по которым его ищет новая версия игры.
-- Вкладки «Таланты» и «Хар-ки» теперь открывает сама игра. Категории талантов снова можно переключать мышью и клавишами Shift+Q и Shift+E. После повышения уровня новые очки видны без перезапуска.
+- Вкладки «Таланты» и «Хар-ки» теперь открывает сама игра. До переноса сборки на 3.2.0 я проверил обе вкладки в игре 3.1.1. Категории талантов переключались мышью и клавишами Shift+Q и Shift+E. После повышения уровня очки появились без перезапуска игры.
 - В окне выбора имени кнопка «Готово» оставляет больше места для подсказки Enter.
-- В Ironlight можно выбрать занятие на русском языке для ночи, дня и вечера. Исправлен сброс выбранного занятия на «ничего». После обновления заново назначьте занятия, которые сбросились раньше.
-- После ошибки установщика лаунчер предупреждает о неполной установке и предлагает повторить её или удалить сборку. При повторной установке по списку файлов лаунчер сверяет содержимое папки и скачивает недостающее. Прежняя папка сохраняется рядом с новой с окончанием «.previous-…».
+- В Ironlight исправил распознавание русских названий занятий в расписании на ночь, день и вечер. Если занятие сбросилось на «ничего», после обновления назначьте его заново.
+- После ошибки установщика лаунчер предупреждает о неполной установке и предлагает повторить её или удалить сборку. При повторной установке по списку файлов лаунчер сверяет содержимое папки и скачивает недостающее. Если папка этой версии уже есть, лаунчер добавляет к её имени «.previous-…» и сохраняет её рядом с новой.
 
 1. Версия сборки 0.9.2 собрана для Conan Exiles Enhanced 3.2.0 (билд CL-386452). Номер с окончанием RC и цифрой носит тестовая сборка. Перед версией 0.9.1 вышли тестовые сборки 0.9.1-RC1, 0.9.1-RC2, 0.9.1-RC3 и 0.9.1-RC4, и на них автор проверил весь путь установки и обновления сборки. Версия 0.9.0 от 2 ноября 2026 года стала первым выпуском сборки для Conan Exiles Enhanced 3.0.1 (билд CL-379176). Затем сборка перешла на версию игры 3.1.0, а 17 ноября 2026 года на 3.1.1. Сборка 0.9.2 выпущена для игры 3.2.0. Раньше автор готовил сборку под версии игры 2.1.1 и 2.2.3. Номер 1.0.0 у сборки встречается дважды: так называлась ранняя бета-версия для игры 2.2.3, и так будет называться первый полноценный выпуск сборки. Что в сборке ещё не доделано и что автор собирается сделать к этому выпуску, перечислено в главе «Известные проблемы и планы на 1.0.0» руководства пользователя.
 2. Состав сборки и порядок загрузки модов задаёт манифест `modpack.json`. Файлы сборки по папке игры раскладывает движок [KUMM](https://github.com/MikalaiKryvusha/kumm).
 3. В переводе использованы термины русской версии игры. В Ironlight часть названий оставлена на английском для совместимости.
 4. Руководство пользователя лежит в файле [docs/guide/Krinik-Conan-3.2.0-guide.pdf](docs/guide/Krinik-Conan-3.2.0-guide.pdf). В нём описаны возможности сборки, клавиши, состав и история версий.
 
-На тестовом компьютере с GeForce RTX 5070 Ti при выводе 3840 × 2160, с DLSS и без генерации кадров, средняя частота на полёте по миру составила 47,3 кадра/с. Показатель 1% low составил 18,3 кадра/с. За 175 секунд 118 кадров заняли 50 мс или больше. При перемещении возможны рывки.
+На тестовом компьютере с GeForce RTX 5070 Ti при выводе 3840 × 2160, с DLSS и без генерации кадров, средняя частота на полёте по миру составила 47,3 кадра/с. Показатель 1 % low составил 18,3 кадра/с. За 175 секунд 118 кадров заняли 50 мс или больше. После перезапуска игры средняя частота на этом маршруте составила 58,6 кадра/с при 1 % low 25,3, с одной паузой в 2,76 с. Повторный полёт без перезапуска игры дал 61,9 кадра/с при 1 % low 26,2 и 28 кадров по 50 мс или дольше. При перемещении возможны рывки.
 
 В настройках администратора Pickup+ недоступны два списка. Игра также сообщает об ошибках загрузки команд чата Emberlight и объединения отдельных таблиц модов. Эти сообщения были и в 3.1.1. Все 66 пакетов загрузились в одиночной игре. Сетевой режим и совместимость старых сохранений не проверялись.
 
@@ -83,7 +83,7 @@
 |---|---|---|---|
 | 1 | [KrinikConanCamera](_unpacked/KrinikConanCamera) | Кот Криник | Камера от третьего лица стоит строго за спиной героя. Клавишами цифрового блока игрок меняет расстояние до камеры, её высоту, боковое смещение и наклон взгляда, сохраняет положение камеры, возвращает его и сбрасывает камеру в положение по умолчанию. |
 | 2 | [KrinikConanArchery](_unpacked/KrinikConanArchery) | Кот Криник | Стрела летит по дуге в точку прицела, и её скорость задаёт сила натяжения лука, как в The Elder Scrolls IV: Oblivion. От первого лица видно лук в руках героя. |
-| 3 | [KrinikConanGameplay](_unpacked/KrinikConanGameplay) | Кот Криник | Прокачка героя до 10 000 уровня, атрибуты без предела. |
+| 3 | [KrinikConanGameplay](_config/devkit/build-level-mod.py) | Кот Криник | Прокачка героя до 10 000 уровня, атрибуты без предела. |
 | 4 | [KrinikConanLocomotion](_unpacked/KrinikConanLocomotion) | Кот Криник | В прыжке герой стреляет из лука и бьёт оружием ближнего боя, а с натянутым луком бежит спринтом. Герой отталкивается прыжком от стены, по которой лезет, и стреляет из лука в полёте после такого прыжка. Пока герой висит на стене, он понемногу тратит запас сил. За каждое очко Проворства герой быстрее бегает и выше прыгает. |
 | 5 | [KrinikConanUI](_unpacked/KrinikConanUI) | Кот Криник | Пока открыт инвентарь или хаб, игра стоит на паузе. HUD Hosav переработан, чтобы его было легче читать. В правом верхнем углу экрана стоит счётчик кадров, а в главном меню и в меню Esc появилась кнопка «Отзыв». |
 | 6 | [KrinikConanGraphics](_unpacked/KrinikConanGraphics) | Кот Криник | Солнце движется по небу плавно, и тени идут за ним без скачков. Тени пальм и другой листвы мерцали из-за материала листвы самой игры: в нём не задано, насколько далеко ветер отклоняет листья. Автор сборки нашёл эту причину, и мод исправляет материал. Под пальмой на ветру мерцало от 12 % до 16 % точек тени на земле. После правки мерцает меньше 0,5 % точек тени. Вода отражает дальний берег, скалы и арки. Пятна крови лежат на земле до пяти минут и плавно гаснут. В мод входят настройки графики, подобранные для сборки: дальность прорисовки, тени, туман и DLSS. |
@@ -157,16 +157,18 @@
 
 ## 3. Установка
 
-Установить сборку можно двумя способами: лаунчером, который сам скачает архив сборки, или из архива, скачанного заранее.
+Установите сборку через лаунчер или скачайте архив самостоятельно. Если вы обновили игру до 3.2.0, перед запуском обновите и сборку.
 
 ### 3.1. Установка лаунчером
 
 1. Убедитесь, что установлена игра Conan Exiles Enhanced 3.2.0 (билд CL-386452).
 2. Скачайте со страницы выпуска сборки на GitHub файл `KrinikConanLauncher.exe` и запустите его из любой папки. Лаунчер сам найдёт игру на компьютере.
-3. Нажмите «Установить сборку». Лаунчер скачает части архива сборки, проверит их и установит сборку.
+3. Нажмите «Установить сборку». Лаунчер сверит файлы по списку, скачает недостающие, проверит их и установит сборку.
 4. Нажмите «Играть».
 
-Если лаунчер не нашёл игру, нажмите «Указать папку игры» и выберите папку, где лежит `ConanSandbox.exe`. Если связь оборвётся, нажмите «Продолжить скачивание», и лаунчер докачает остальное. Части архива можно скачать и самому: положите их в ту же папку, где лежит лаунчер, и лаунчер установит сборку из них, ничего не скачивая.
+Если лаунчер не нашёл игру, нажмите «Указать папку игры» и выберите папку, где лежит `ConanSandbox.exe`. Если связь оборвётся, нажмите «Установить сборку» ещё раз. При обновлении нажмите «Обновить сборку». Если лаунчер уже скачал часть архива и предлагает «Продолжить скачивание», нажмите эту кнопку.
+
+Если вы скачали все семь частей архива самостоятельно, положите их в папку с лаунчером. Он установит сборку из этих частей.
 
 ### 3.2. Установка из архива
 
@@ -271,17 +273,17 @@ From a single launcher window you can install, update and remove the pack and st
 **[Krinik Mod Pack 0.9.2](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.2) · [Krinik Conan Launcher 1.2.0](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/launcher-v1.2.0)**
 
 - LegitReligious uses the 3.2.0 item stat table. The pack now supplies the short intro at the paths the game looks up.
-- The game now opens its own Knowledge and Attributes panels. Switch Knowledge categories with the mouse or Shift+Q and Shift+E. New points appear after levelling up without restarting the game.
+- The game now opens its own Knowledge and Attributes panels. I tested both panels on game version 3.1.1 before porting the pack to 3.2.0. I could switch Knowledge categories with the mouse or Shift+Q and Shift+E. New points appeared after levelling up without restarting the game.
 - The Russian name confirmation button uses a shorter label to leave room for the Enter prompt.
 - Ironlight now recognizes Russian activity names for night, day and evening. If a previous selection reverted to Nothing, assign it again after updating.
-- If the installer reports a partial installation, the launcher offers recovery or removal. When reinstalling from the file manifest, it checks the existing files and downloads missing data. The old folder is preserved next to the new one with a “.previous-…” suffix.
+- If the installer reports a partial installation, the launcher offers recovery or removal. When reinstalling from the file manifest, it checks the existing files and downloads missing data. If the folder for this version already exists, the launcher keeps it alongside the new folder and adds “.previous-…” to its name.
 
 1. Pack version 0.9.2 is built for Conan Exiles Enhanced 3.2.0 (build CL-386452). A version number that ends in RC and a digit marks a test build. The test builds 0.9.1-RC1, 0.9.1-RC2, 0.9.1-RC3 and 0.9.1-RC4 came out before version 0.9.1, and the author tested the whole installation and update path on them. Version 0.9.0, released on 2 November 2026, was the first release of the pack for Conan Exiles Enhanced 3.0.1 (build CL-379176); the pack then moved to game version 3.1.0 and, on 17 November 2026, to 3.1.1. Pack 0.9.2 targets 3.2.0. Before that, the author built the pack for game versions 2.1.1 and 2.2.3. The number 1.0.0 appears twice in the pack's history: the early beta for game version 2.2.3 was released as 1.0.0, and the first full release of the pack will carry that number too. The user guide's chapter “Известные проблемы и планы на 1.0.0” (Known issues and plans for 1.0.0) lists what is not finished yet and what the author plans for that release.
 2. The manifest `modpack.json` defines what the pack contains and the order in which the mods load. The [KUMM](https://github.com/MikalaiKryvusha/kumm) engine deploys the pack into the game folder.
 3. The translation follows the Russian game terminology. Some Ironlight labels stay in English for compatibility.
 4. The user guide, [docs/guide/Krinik-Conan-3.2.0-guide.pdf](docs/guide/Krinik-Conan-3.2.0-guide.pdf) (in Russian), covers the pack's features, keys, contents and version history.
 
-On a GeForce RTX 5070 Ti at 3840 × 2160 output with DLSS and frame generation off, our 175-second fly-through averaged 47.3 FPS with an 18.3 FPS 1% low. We measured 118 frames at 50 ms or longer. Stutter is possible during travel.
+On a GeForce RTX 5070 Ti at 3840 × 2160 output with DLSS and frame generation off, our 175-second fly-through averaged 47.3 FPS with an 18.3 FPS 1 % low. We measured 118 frames at 50 ms or longer. After restarting, the same route averaged 58.6 FPS (25.3 FPS 1 % low) with one 2.76 s pause. A second pass in that session averaged 61.9 FPS (26.2 FPS 1 % low) with 28 frames at or above 50 ms. Stutter is possible during travel.
 
 Two Pickup+ admin selectors are unavailable. The game also logs errors for Emberlight chat commands and some mod table merges, as it did on 3.1.1. All 66 mod packages loaded in single-player. Online play and existing saves were not tested.
 
@@ -308,7 +310,7 @@ Table 1 — Mods of the pack
 |---|---|---|---|
 | 1 | [KrinikConanCamera](_unpacked/KrinikConanCamera) | KOT KRINIK | The third-person camera stands strictly behind the hero. With the numeric keypad the player changes the camera's distance, height, side offset and view pitch, saves the camera position, returns to it and resets the camera to its default position. |
 | 2 | [KrinikConanArchery](_unpacked/KrinikConanArchery) | KOT KRINIK | The arrow flies in an arc to the aim point, and the draw strength sets its speed, as in The Elder Scrolls IV: Oblivion. In first-person view the bow is visible in the hero's hands. |
-| 3 | [KrinikConanGameplay](_unpacked/KrinikConanGameplay) | KOT KRINIK | The hero can reach level 10,000, and attributes have no cap. |
+| 3 | [KrinikConanGameplay](_config/devkit/build-level-mod.py) | KOT KRINIK | The hero can reach level 10,000, and attributes have no cap. |
 | 4 | [KrinikConanLocomotion](_unpacked/KrinikConanLocomotion) | KOT KRINIK | The hero can shoot the bow and strike with a melee weapon mid-jump, and can sprint with a drawn bow. The hero pushes off a wall while climbing it and can shoot the bow in mid-air after that jump. Hanging on a wall slowly drains the hero's stamina. Every point of Agility makes the hero run faster and jump higher. |
 | 5 | [KrinikConanUI](_unpacked/KrinikConanUI) | KOT KRINIK | The game pauses while the inventory or the hub is open. The Hosav HUD is reworked to be easier to read. A frame counter sits in the top right corner of the screen, and the main menu and the Esc menu have a “Отзыв” (Feedback) button. |
 | 6 | [KrinikConanGraphics](_unpacked/KrinikConanGraphics) | KOT KRINIK | The sun moves across the sky smoothly, and the shadows follow it without jumps. The shadows of palms and other foliage used to flicker because of the game's own foliage material, which never says how far the wind may bend the leaves. The pack's author found that cause, and the mod fixes the material. Under a palm in the wind, 12 % to 16 % of the shadow's points on the ground flickered; after the fix, fewer than 0.5 % do. The water reflects the far shore, the cliffs and the arches. Blood stains stay on the ground for up to five minutes and fade out smoothly. The mod also carries graphics settings tuned for the pack: draw distance, shadows, fog and DLSS. |
@@ -382,16 +384,18 @@ Table 1 — Mods of the pack
 
 ## 3. Installation
 
-There are two ways to install the pack: with the launcher, which downloads the pack archive for you, or from an archive you have downloaded yourself.
+Use the launcher or download the archive yourself. If you updated the game to 3.2.0, update the pack before playing.
 
 ### 3.1. Installing with the launcher
 
 1. Make sure Conan Exiles Enhanced 3.2.0 (build CL-386452) is installed.
 2. Download `KrinikConanLauncher.exe` from the pack's release page on GitHub and run it from any folder. The launcher finds the game on your computer by itself.
-3. Press “Install mod pack” (“Установить сборку” in the Russian window). The launcher downloads the pack archive parts, verifies them and installs the pack.
+3. Press “Install mod pack” (“Установить сборку” in the Russian window). The launcher checks the file list, downloads and verifies missing files, then installs the pack.
 4. Press “Play”.
 
-If the launcher cannot find the game, press “Choose game folder” and pick the folder that contains `ConanSandbox.exe`. If the connection drops, press “Resume download”, and the launcher downloads the rest. You can also download the archive parts yourself: put them in the same folder as the launcher, and the launcher installs the pack from them without downloading anything.
+If the launcher cannot find the game, press “Choose game folder” and pick the folder that contains `ConanSandbox.exe`. If the connection drops, press “Install mod pack” again. For an interrupted update, press “Update mod pack”. If the launcher has already downloaded part of the archive and offers “Resume download”, use that button.
+
+If you downloaded all seven archive parts yourself, put them in the same folder as the launcher. It will install the pack from those parts.
 
 ### 3.2. Installing from the archive
 
