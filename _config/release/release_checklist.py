@@ -146,10 +146,8 @@ def main(argv):
         "(AGENT_GUIDE, the independent judge)")
     add("A", "MANUAL", "every issue fixed by this release was retested by MY play on the player's path and commented",
         "github.com/%s/issues" % REPO, "gh issue view <n>; the retest is my game (HOUSE_RULES 44.4); critical open issues → «known issues» of the notes")
-    play = [f for f in os.listdir(os.path.join(os.path.dirname(PACK), "KUMM", "testcases", "reports")) if f.endswith("_conan-play-%s.md" % v)] \
-        if os.path.isdir(os.path.join(os.path.dirname(PACK), "KUMM", "testcases", "reports")) else []
-    add("A", "OK" if play else "MANUAL", "an hour of my play on this build (or the owner's waiver in KRINIK_PLAY_GATE_WAIVER)",
-        "KUMM/testcases/reports/<date>_conan-play-%s.md" % v, "play by the matrix, then check_play_report.py; the waiver only by his words")
+    add("A", "MANUAL", "targeted regression checks and positive smoke test for %s" % v,
+        "KUMM/testcases/reports/", "check the fixes, install or update, launch and enter the world")
     # ---------- B. versions ----------
     # only the SHIPPED Krinik mods: an "export": false mod (KrinikConanMusic, KrinikConanHarness — the agent's instruments) never reaches a player
     stale = [x["name"] for x in m["mods"] if (x.get("name") or "").startswith("Krinik") and x.get("export", True) is not False

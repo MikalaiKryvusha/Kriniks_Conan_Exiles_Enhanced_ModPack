@@ -273,7 +273,8 @@ static class Delta
         {
             string name = Path.GetFileName(dir), bare = name.EndsWith(STAGING, StringComparison.OrdinalIgnoreCase) ? name.Substring(0, name.Length - STAGING.Length) : name;
             if (!ROOT.IsMatch(bare) || name.EndsWith("_parts", StringComparison.OrdinalIgnoreCase)) continue;
-            if (SameDir(dir, staging)) continue;
+            if (SameDir(dir, staging) || (File.GetAttributes(dir) & FileAttributes.ReparsePoint) != 0) continue;
+            if (bare == name ? !IsBundle(dir) : !Owned(dir)) continue;
             dirs.Add(dir);
         }
         // Сборка, из которой запущен лаунчер, может лежать вне папки игры: игрок распаковал архив в другое место и поставил сборку оттуда. Она тоже прежняя
@@ -515,6 +516,7 @@ static class Delta
             finally { foreach (var z in zips.Values) z.Dispose(); }
             // Лишнее в .staging (прошлая попытка этой же версии, другой список) — вон; скачанные ассеты — тоже: сборка собрана.
             var want = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            want.Add(Path.Combine(staging, OWNER));
             foreach (var e in p.M.Files) want.Add(Target(staging, e.Path));
             foreach (var f in new DirectoryInfo(staging).EnumerateFiles("*", SearchOption.AllDirectories))
                 if (!want.Contains(f.FullName) && !cache.IsCacheFile(f.FullName)) Erase(f.FullName);
@@ -540,10 +542,43 @@ static class Delta
 
     // После удачной сборки: папки .staging других версий (остановленные или отклонённые прежде обновления) больше не нужны; keep == null — уходят все
     // (сборка встала частями архива, судья 2026-11-21, круг 2: .staging этой версии оставался после перехода на части). [NOT-TESTED]
+    public const string OWNER = ".krinik_staging";
+    public static bool Owned(string dir) =>
+        (File.GetAttributes(dir) & FileAttributes.ReparsePoint) == 0 &&
+        File.Exists(Path.Combine(dir, OWNER)) &&
+        File.ReadAllText(Path.Combine(dir, OWNER)) == Path.GetFileName(dir);
+
+    // Keep an unrelated folder, including a manual unpack, out of the scratch tree.
+    public static void BeginStaging(string dir)
+    {
+        if (Directory.Exists(dir) && !Owned(dir)) Preserve(dir);
+        Directory.CreateDirectory(dir);
+        File.WriteAllText(Path.Combine(dir, OWNER), Path.GetFileName(dir));
+    }
+
+    public static string Preserve(string dir)
+    {
+        string saved = dir + ".previous-" + Guid.NewGuid().ToString("N");
+        MoveDir(dir, saved);
+        MetalWindow.Log("Прежняя папка сохранена: " + saved);
+        return saved;
+    }
+
+    public static void Publish(string staging, string target)
+    {
+        string saved = Directory.Exists(target) ? Preserve(target) : null;
+        try { MoveDir(staging, target); }
+        catch
+        {
+            if (saved != null && !Directory.Exists(target)) MoveDir(saved, target);
+            throw;
+        }
+    }
+
     public static void ForgetOtherStaging(string gameDir, string keep)
     {
         foreach (var dir in Directory.GetDirectories(gameDir, "Krinik_*" + STAGING))
-            if (keep == null || !SameDir(dir, keep))
+            if ((keep == null || !SameDir(dir, keep)) && Owned(dir))
                 try { DeleteDir(dir); MetalWindow.Log("убрана папка прежней попытки обновления: " + dir); }
                 catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { MetalWindow.Log("папка прежней попытки осталась: " + ex.Message); }
     }

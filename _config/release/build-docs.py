@@ -5,7 +5,7 @@
 
 Шаги:
   1. author_links.txt → ссылки автора (разбор один — author_links.py; кривая строка останавливает сборку с номером строки).
-  2. docs/guide/guide-3.1.1.html: раздел между метками AUTHOR_LINKS:BEGIN/END пересобирается из ссылок (остальной текст не трогается).
+  2. docs/guide/guide-3.2.0.html: раздел между метками AUTHOR_LINKS:BEGIN/END пересобирается из ссылок (остальной текст не трогается).
   3. Chrome без окна печатает PDF по пути "guide" из modpack.json (свой временный профиль — окно владельца не трогается).
   4. _config/launcher/BuildInfo.g.cs (версия сборки packVersion + те же ссылки) и компилятор C# из Visual Studio 2022
      собирает _config/launcher/bin/KrinikLauncher.exe против .NET Framework 4.x, встроенного в Windows.
@@ -26,7 +26,7 @@ from author_links import SEPARATOR, LinksError, parse  # noqa: E402
 PACK = Path(__file__).resolve().parents[2]
 LINKS_FILE = PACK / "author_links.txt"
 MANIFEST = PACK / "modpack.json"
-GUIDE_HTML = PACK / "docs" / "guide" / "guide-3.1.1.html"
+GUIDE_HTML = PACK / "docs" / "guide" / ("guide-" + json.loads(MANIFEST.read_text(encoding="utf-8"))["launcher"]["gameVersion"] + ".html")
 LAUNCHER_DIR = PACK / "_config" / "launcher"
 LAUNCHER_SRC = LAUNCHER_DIR / "KrinikConanLauncher.cs"
 # Лента выпусков, самообновление лаунчера и обновление сборки (KUMM plan 54) — свой файл рядом с окном.

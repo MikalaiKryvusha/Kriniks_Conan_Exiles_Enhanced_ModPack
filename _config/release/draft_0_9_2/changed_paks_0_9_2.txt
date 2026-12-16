@@ -1,0 +1,2 @@
+pack/src/Ironlight-Settlements/Ironlight-Core.pak  # Restore localized daily schedule choices and update event journal translations (issue 55).
+pack/src/LegitReligious/LegitReligious_Enhanced.pak  # Use the current 3.2.0 ItemStatModificationTable instead of the previous game table.

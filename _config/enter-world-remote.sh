@@ -69,7 +69,17 @@ god_state() {
   esac
 }
 for i in $(seq 1 90); do
-  grep -a -q "LoadMap(/Game/Maps/ConanSandbox" "$LOG" && { echo "мир загружен ($((i * 2)) с)"; god_state; exit 0; }
+  if grep -a -q "LoadMap(/Game/Maps/ConanSandbox" "$LOG"; then
+    # The map starts long before the world is interactive. Wait for the first HUD in this run.
+    echo "карта загружается ($((i * 2)) с)"
+    for n in $(seq 1 240); do
+      if grep -a -qF 'модуль ShortcutBar: открыт' "$GAME/ConanSandbox/Binaries/Win64/ue4ss/UE4SS.log"; then
+        echo "панель героя открыта"; god_state; exit 0
+      fi
+      sleep 2
+    done
+    echo "панель героя не открылась за 480 с"; exit 4
+  fi
   sleep 2
 done
 echo "мир не загрузился за 180 с"; exit 4

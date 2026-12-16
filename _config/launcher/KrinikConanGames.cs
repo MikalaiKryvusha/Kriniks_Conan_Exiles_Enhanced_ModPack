@@ -74,7 +74,7 @@ static class Games
     // Новые версии лаунчер узнаёт из выпусков на GitHub (метка krinik-game в тексте выпуска, Feed.Parse) — Learn.
     static readonly Dictionary<int, string> known = new Dictionary<int, string>
     {
-        { 383549, "3.1.1" }, { 383024, "3.1.0" }, { 379176, "3.0.1" }, { 378132, "2.2.3" }, { 373655, "2.1.1" }
+        { 386452, "3.2.0" }, { 383549, "3.1.1" }, { 383024, "3.1.0" }, { 379176, "3.0.1" }, { 378132, "2.2.3" }, { 373655, "2.1.1" }
     };
 
     public static void Learn(int cl, string version) { if (cl > 0 && !string.IsNullOrEmpty(version)) lock (known) known[cl] = version; }
@@ -221,6 +221,7 @@ static class Games
     const string BACKUP_DIR = "_kumm_backup", PACK_VERSION_FILE = "pack_version.txt", JOURNAL_FILE = "journal.txt";
 
     // Журнал раскатки сборки (KUMM Deploy-ModPack.ps1, Get-JournalPath): пока он есть, удаление сборки ещё не прошло.
+    public static string FailedInstall(string dir) => Path.Combine(dir, BACKUP_DIR, ".krinik_partial");
     public static string JournalOf(string dir) => Path.Combine(dir, BACKUP_DIR, JOURNAL_FILE);
 
     // Игра, в которую распакован лаунчер (или сборка с ним): игра — она, искать дальше не нужно. Для такой папки хватает ConanSandbox.exe.

@@ -866,6 +866,8 @@ def build(mod, pairs, work):
         # Строки `lit:` — байткод (kismet.py), остальное — свойства (uaj setstr)
         lits, plain, dbls, rawfs, delrows, fnames, bools = {}, [], [], [], [], [], []
         for line in open(tsv, encoding="utf-8").read().splitlines():
+            if line == "ironlight-schedule:" and plan == [line]:
+                continue
             if line.startswith("bool:") and line.count("\t") == 2:
                 fn, old, new = line[5:].split("\t")
                 if {old, new} != {"True", "False"}:
@@ -913,6 +915,9 @@ def build(mod, pairs, work):
         if "REFUSED" in uaj_out:
             raise SystemExit(f"{asset}: uaj отказал по строке таблицы — сборка остановлена")
         lit_full = patch_literals(patched, lits) if lits else None
+        if plan == ["ironlight-schedule:"]:
+            import ironlight_schedule
+            lit_full = ironlight_schedule.patch(patched[:-7] + ".uexp", uaj_exports_full(patched))
         lit_rows = [(o, s) for o, s, _, _ in lit_full] if lit_full else None
         if dbls:
             patch_doubles(patched, dbls, lit_full)   # после литералов: правка на месте по их новым местам; смещения lit_rows остаются верными

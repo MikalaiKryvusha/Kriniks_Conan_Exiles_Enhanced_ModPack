@@ -531,6 +531,22 @@ sealed class Launcher
             id = "removing";
             rows.Add(new StatePanel.Row(null, Ui.T("v.removing")));
         }
+        else if (game.Kind == CopyKind.Krinik && File.Exists(Games.FailedInstall(game.Dir)))
+        {
+            id = "partial";
+            rows.Add(new StatePanel.Row(null, Ui.T("v.partial"), warn: true));
+            low.Add(uninstall);
+            if (!Games.Never(game.Dir) && BuildUpdate.LocalBundle(here) != null &&
+                game.Version != null && Bundle.GameVersion(here) == game.Version &&
+                Bundle.PackVersionIn(here) == game.BuildVersion)
+            {
+                gold = main; main.Text = Ui.T("btn.install"); mainAction = InstallLocal;
+            }
+            else if (BuildRelease() != null && !Games.Never(game.Dir))
+            {
+                gold = main; main.Text = Ui.T("btn.update"); mainAction = UpdateBuild;
+            }
+        }
         else if (game.Kind == CopyKind.Krinik)
         {
             // Сборка стоит: «Играть» и «Удалить сборку», списка состояния нет (`[OWNER]` 2026-11-18 10:18–10:19). Новее для этой игры — плашка.

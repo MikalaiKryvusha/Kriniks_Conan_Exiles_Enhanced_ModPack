@@ -147,3 +147,5 @@ Blueprint**, и прежний разборщик их не видел (он ч�
 Lua-мод `HosavRU` (подмена текста живых виджетов через UE4SS) лежит в `_unpacked/HosavRU/`
 и **из игры снят**: при открытой панели он видел 199 надписей мода и не подменил ни одной —
 `.locres` успевал раньше. Держится как запасной путь на случай, когда цель `Game` перебьют паком.
+
+After rebuilding Game/ru/Game.locres and applying vanilla-overrides-ru.tsv, run `python -I -X utf8 _config/devkit/ironlight_schedule.py --apply` from the pack root. The release guard runs the read-only check. Keep all ten daily activities localized. The patched resident widget translates display names back to activity identifiers. The separate target and resource selectors still need their English values (issue 55). Only W_Finalize.B_Confirm uses the shorter name confirmation label (issue 14).

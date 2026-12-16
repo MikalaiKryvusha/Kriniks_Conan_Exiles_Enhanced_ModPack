@@ -1,5 +1,5 @@
 """
-krinik_modinfo.py -- the fields of the game's own mod list for every Krinik mod pak: author, author URL, change note (KUMM HOUSE_RULES rule 40).
+krinik_modinfo.py -- the fields of the game's own mod list for every Krinik mod pak: author, author URL, change note and numeric version (KUMM HOUSE_RULES rule 40).
 
 ONE source for all of them: the author and the URL below, the change notes in the pack's table _config/release/krinik_change_notes.json
 (release X.Y.Z -> one line per Krinik pak mod: what changed in THAT mod in that release). Three callers write them into a pak's modinfo.json:
@@ -13,7 +13,7 @@ The release is the X.Y.Z of the manifest's packVersion: an RC tail (Â«0.9.1-RC1Â
 
     import krinik_modinfo
     krinik_modinfo.fill(info, "KrinikConanUI")       # author, authorUrl, changeNote into a modinfo dict
-    krinik_modinfo.problems(info, "KrinikConanUI")   # [] when the three fields equal the source
+    krinik_modinfo.problems(info, "KrinikConanUI")   # [] when all fields and the numeric version equal the source
 [NOT-TESTED]
 """
 import json
@@ -56,7 +56,10 @@ def change_note(mod, rel=None):
 
 
 def expected(mod, rel=None):
-    return {"author": AUTHOR, "authorUrl": AUTHOR_URL, "changeNote": change_note(mod, rel)}
+    rel = rel or release()
+    major, minor, build = map(int, rel.split("."))
+    return {"author": AUTHOR, "authorUrl": AUTHOR_URL, "changeNote": change_note(mod, rel),
+            "versionMajor": major, "versionMinor": minor, "versionBuild": build}
 
 
 def fill(info, mod, rel=None):
@@ -67,7 +70,9 @@ def fill(info, mod, rel=None):
 def problems(info, mod, rel=None):
     """Names of the fields that are empty or differ from the source; [] when the pak carries the source's values."""
     want = expected(mod, rel)
-    return [k for k in FIELDS if not (info.get(k) or "").strip() or info.get(k) != want[k]]
+    return [k for k, value in want.items()
+            if type(info.get(k)) is not type(value) or info.get(k) != value or
+            (isinstance(value, str) and not value.strip())]
 
 
 def write_json(path, info, like=None):

@@ -11,3 +11,5 @@
 	BE62DFA34354D1AFD6DA959A6DBFC18B	Удалить (удерж.)
 # Dead Shot («Верная рука», PerksTable row Agility_10b, PerkDescription): KrinikConanGameplay ships ×1.2 instead of the game's ×2 (`[OWNER]` 2026-11-08 23:05 «я бы перк изменил, чтобы он процентов 20% прибавлял к скорости» · 23:55 «а текст перка подправил?»). Vanilla: «Все метательное оружие и стрелы летят вдвое быстрее и наносят на 15% больше урона издалека.»
 	6AACBD69401B828B331DB891FB6388CC	Все метательное оружие и стрелы летят на 20% быстрее и наносят на 15% больше урона издалека.
+# W_Finalize.B_Confirm only. Leave room for the Enter key badge. GitHub issue 14.
+	A5A7FF844015064401DD53AD8239E216	Готово

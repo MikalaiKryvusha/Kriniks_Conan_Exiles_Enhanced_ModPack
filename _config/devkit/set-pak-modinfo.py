@@ -1,4 +1,4 @@
-# set-pak-modinfo.py -- write the fields the GAME'S OWN mod list shows (modinfo.json: description, changeNote, author, authorUrl) into every mod pak
+# set-pak-modinfo.py -- write the fields the GAME'S OWN mod list shows (modinfo.json: description, changeNote, author, authorUrl and the Krinik version) into every mod pak
 # under a folder, from the pack's README table, without a re-cook. Run on the release export (before the volumes) and on the working game's Mods.
 #
 #   python -I -X utf8 set-pak-modinfo.py <folder with *.pak> [--only <pak file name>] [--dry-run] [--work <dir>]
@@ -144,7 +144,7 @@ def write_one(pak, rows, work_root, dry):
     f, rname = fields_for(mi, rows)
     if not f:
         return "fail", "no README row for «%s» (folder %s)" % (mi.get("name"), mi.get("folderName"))
-    if all((mi.get(k) or "") == v for k, v in f.items()):
+    if all(type(mi.get(k)) is type(v) and mi.get(k) == v for k, v in f.items()):
         # the fields are right — but a wrapper edited by the pre-2026-11-14 script may still carry a STALE <xxh128> of modinfo.json (judge 2026-11-14,
         # finding 3): «already equal» only when both manifest hashes match the bytes; otherwise rewrite, which re-hashes
         got = [subprocess.run([REPAK, "get", pak, INNER + "/" + n], capture_output=True) for n in ("manifest.json", "modinfo.json")]
@@ -189,7 +189,7 @@ def write_one(pak, rows, work_root, dry):
     bad = [n for n, s in sums.items() if n not in ("modinfo.json", "manifest.json") and md5(os.path.join(c, n)) != s]
     mi2 = json.loads(open(os.path.join(c, "modinfo.json"), encoding="utf-8-sig").read())
     man2 = json.loads(open(os.path.join(c, "manifest.json"), encoding="utf-8-sig").read())
-    ok = (after == before and not bad and all(mi2.get(k) == v for k, v in f.items())
+    ok = (after == before and not bad and all(type(mi2.get(k)) is type(v) and mi2.get(k) == v for k, v in f.items())
           and kit_manifest.entry_ok(man2, "modinfo.json", os.path.join(c, "modinfo.json")))
     shutil.rmtree(work, ignore_errors=True)
     shutil.rmtree(chk, ignore_errors=True)

@@ -768,7 +768,10 @@ sealed class BuildUpdate
             if (File.Exists(f)) u.Have += Math.Min(p.Size, new FileInfo(f).Length);
         }
         Bundle.Forget(u.BundleDir);
-        u.Ready = u.Unpacked;
+        // An old marker does not prove that the files still exist. Prefer the
+        // manifest or re-extract available volumes. Only a legacy feed without
+        // a manifest or local bytes can reuse the unpack after a failed install.
+        u.Ready = u.ManifestAsset == null && !u.Beside && u.Have == 0 && u.Unpacked;
         u.Here = Path.GetFullPath(here).TrimEnd('\\');
         // Выпуск без частей архива здесь всегда идёт по списку: список у него есть (выше), Beside требует частей, Have считает части (судья, круг 5, NIT 3:
         // прежняя проверка «список годится лишь для обновления» стала недостижимой).
@@ -849,7 +852,7 @@ sealed class BuildUpdate
                     // именем) считаются свободным местом; сами папки уходят только после «Да»: при «Нет» скачанное по списку остаётся для следующей
                     // попытки (круг 4, находка 3). Удаляются имена, байты прежней сборки остаются у её имён.
                     long reclaim = 0;
-                    foreach (var dir in Directory.GetDirectories(GameDir, "Krinik_*" + Delta.STAGING)) reclaim += Delta.OwnBytes(dir);
+                    foreach (var dir in Directory.GetDirectories(GameDir, "Krinik_*" + Delta.STAGING)) if (Delta.Owned(dir)) reclaim += Delta.OwnBytes(dir);
                     ReadFree();
                     long need = (Beside ? 0 : Total - Have) + Total + (Installed ? 0 : Total) + RESERVE;
                     if (FreeKnown && Free + reclaim < need) return Ui.F("box.space", Path.GetPathRoot(GameDir).TrimEnd('\\'), Ui.Size(need), Ui.Size(Free + reclaim));
@@ -893,6 +896,8 @@ sealed class BuildUpdate
                     job.Set(before, Total);
                     files.Add(file);
                 }
+                // Keep a previous or manually unpacked folder intact on the archive path as well.
+                if (Directory.Exists(BundleDir)) Delta.Preserve(BundleDir);
                 Unpack(files, job, cancelled);
                 // Сборка встала частями после негодного списка: папки .staging этой версии и прежних попыток больше не нужны (судья 2026-11-21, круг 2). [NOT-TESTED]
                 if (viaList == FALLBACK) Delta.ForgetOtherStaging(GameDir, null);
@@ -924,7 +929,12 @@ sealed class BuildUpdate
             int code = RunInstaller(install, job);
             // Деинсталлятор — под именем НОВОЙ сборки (её манифест): у новой оно может быть другим (судья 2026-11-17).
             bool placed = File.Exists(Path.Combine(GameDir, Bundle.UninstallCmd(BundleDir)));
-            if (code != 0 || !placed) return Ui.F("u.partial", Version, code, BundleDir);
+            if (code != 0 || !placed || !File.Exists(Games.JournalOf(GameDir)))
+            {
+                if (placed && File.Exists(Games.JournalOf(GameDir))) File.WriteAllText(Games.FailedInstall(GameDir), Version);
+                return Ui.F("u.partial", Version, code, BundleDir);
+            }
+            File.Delete(Games.FailedInstall(GameDir));
             MetalWindow.Log($"сборка {Version} поставлена из {BundleDir}");
             return null;
         }
@@ -943,6 +953,7 @@ sealed class BuildUpdate
     string RunByManifest(Job job, Func<bool> cancelled, string press, Func<long, int, bool, bool> confirm)
     {
         string staging = BundleDir + Delta.STAGING, dl = Path.Combine(staging, Delta.DL), file = Path.Combine(dl, Delta.MANIFEST);
+        Delta.BeginStaging(staging);
         Directory.CreateDirectory(dl);
         // Две попытки, как у каждого ассета: дайджест считает GitHub, и несовпадение означает порчу при передаче (судья 2026-11-21, круг 2: слово «дважды»
         // стояло после одной попытки). Список всегда скачивается заново: оставшийся от прошлой попытки докачивался бы по Range поверх нового (судья, Д2). [NOT-TESTED]
@@ -1008,8 +1019,7 @@ sealed class BuildUpdate
         string marker = Path.Combine(staging, "pack", ".krinik_unpacked");
         Directory.CreateDirectory(Path.GetDirectoryName(marker));
         File.WriteAllText(marker, MarkerText);
-        if (Directory.Exists(BundleDir)) { MetalWindow.Log($"убираю папку {BundleDir} без метки «распаковано целиком»"); Delta.DeleteDir(BundleDir); }
-        Delta.MoveDir(staging, BundleDir);
+        Delta.Publish(staging, BundleDir);
         Delta.ForgetOtherStaging(GameDir, staging);
         Bundle.Forget(BundleDir);
         MetalWindow.Log($"сборка {Release.Number} собрана по списку файлов в {BundleDir}: скачано {Ui.Size(plan.Bytes)}");
@@ -1034,7 +1044,11 @@ sealed class BuildUpdate
         {
             if (File.Exists(file)) File.Delete(file);
             if (Directory.Exists(dl) && Directory.GetFileSystemEntries(dl).Length == 0) Directory.Delete(dl);
-            if (Directory.Exists(staging) && Directory.GetFileSystemEntries(staging).Length == 0) Directory.Delete(staging);
+            if (Directory.Exists(staging) && Delta.Owned(staging) && Directory.GetFileSystemEntries(staging).Length == 1)
+            {
+                File.Delete(Path.Combine(staging, Delta.OWNER));
+                Directory.Delete(staging);
+            }
         }
         catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException) { MetalWindow.Log("папка обновления не убрана: " + ex.Message); }
     }

@@ -39,7 +39,8 @@ local CL = { '/Game/UI/Inventory/CraftingGUI.CraftingGUI_C', '/Game/UI/Inventory
 -- activated as its modules — on our «Карта» the first marker landed away from the click, no second marker, the reset dead (the owner's play of 0.9.1-RC1).
 -- [TESTED: 2026-11-20 · J1 «Начать путешествие» starts the journey, M1 two markers at the clicks and the reset, N2 Simple Minimap's row — real input on the owner's
 --  game · KUMM testcases/reports/2026-11-20_conan-hub-game-pages-map-journey.md — N1, N3, M2 not run]
-local GAME_PAGE = { [1] = true, [4] = true, [5] = true, [8] = true }
+-- #54: the game activates feat filters and refreshes available points on its own pages.
+local GAME_PAGE = { [1] = true, [2] = true, [3] = true, [4] = true, [5] = true, [8] = true }
 local MAP_PAGE = 8
 -- A kept page shows the data of ITS birth: the game's own page is born at every switch and reads the data then, ours was built once (KUMM bug 97 — the
 -- owner 2026-11-13 16:01: right after the tutorial every journey but fishing «под замком»). Proven 2026-11-14 10:3x (case J1b of
@@ -367,4 +368,4 @@ end
 local ok_am, e_am = pcall(RegisterHook, '/Script/ConanSandbox.GUIModuleController:ActivateModule', function() ExecuteInGameThread(check_soon) end)
 if not ok_am then log("перехват ActivateModule не встал: %s", tostring(e_am)) end
 
-log("взведён: свои страницы — 5 вкладок (лениво), страницы игры — Снаряжение, Параметры, Путешествие и Карта (удержание до готовности)")
+log("взведён: свои страницы для трёх вкладок, игра открывает Снаряжение, Таланты, Хар-ки, Параметры, Путешествие и Карту (удержание до готовности)")

@@ -82,6 +82,7 @@ static class Ui
         S("v.pick.hint", "Если игра установлена в другой папке, нажмите «Указать папку игры» и выберите эту папку.",
                          "If the game is installed in another folder, press «Choose game folder» and pick that folder.");
         S("v.build.for", "{0} для игры {1}", "{0} for game {1}");
+        S("v.partial", "Установка не завершена. Повторите обновление или удалите сборку.", "Installation incomplete. Retry the update or remove the pack.");
         S("v.removing", "Программа удаления сборки работает в отдельном окне. Когда окно закроется, лаунчер снова покажет состояние игры.",
                         "The build's uninstaller is running in its own window. When that window closes, the launcher shows the state of the game again.");
         S("v.files.beside", "уже лежат рядом с лаунчером", "already next to the launcher");

@@ -426,19 +426,36 @@ async function main() {
       killPid(pid); killPid(f0.pid)
       await until(() => !alive(pid), 10000)
       if (flag('--leftover')) return
-      // D4a: the reinstall over the bundle folder left in the game.
+      // D4a: repeat the same manifest-only feed after a damaged unpack.
+      const damaged = flag('--repair')
+      const unrelated = path.join(st.game, 'Krinik_notes.staging')
+      if (damaged) {
+        mkdirSync(unrelated)
+        writeFileSync(path.join(unrelated, 'keep.txt'), 'notes')
+        writeFileSync(path.join(unrelated, 'same.pak'), Buffer.alloc(same.size))
+        writeFileSync(path.join(nb, 'keep.txt'), 'personal')
+        renameSync(path.join(nb, same.path), path.join(W, 'removed.pak'))
+      }
       uninstall()
       check(!existsSync(uninstaller) && !existsSync(a) && existsSync(nb), 'D4a build 1.0.1 is uninstalled, its bundle folder stays in the game', aText())
       writeFileSync(LOG(), ''); writeFileSync(feedLog, '')
-      const f1 = feed(['--build', '1.0.1', '--assets', st.assets, '--parts', st.parts])
+      const f1 = feed(['--build', '1.0.1', '--assets', st.assets, ...(damaged ? [] : ['--parts', st.parts])])
       if (!await ready(f1.url)) { check(false, 'the second test feed came up', 'no answer on /ready'); return }
       pid = launch(solo, { KRINIK_LAUNCHER_FEED: f1.url, KUMM_DESKTOP_DIR: st.desk })
       check(!!await until(() => /новейшая 1\.0\.1 .*для этой игры 1\.0\.1/.test(logText()), 15000), 'D4a the plate saw build 1.0.1', logText().trim().split('\n').pop())
       click(pid, 'Установить сборку')
+      if (damaged) check(/Нужно скачать/.test(dialog(pid, '6', 45)), 'repair asks for missing data', '')
       const done = await until(() => /сборка 1\.0\.1 поставлена/.test(logText()) || null, 180000, 500)
       check(!!done, 'D4a the reinstall finishes', logText().trim().split('\n').slice(-2).join(' | '))
       const got = asked()
-      check(JSON.stringify(got) === JSON.stringify(['manifest.json']), 'D4a the reinstall downloads only the file list — every file from the bundle left in the game, no volume', got.join(', ') || 'none')
+      if (damaged) {
+        check(got.length === 2 && got.includes(same.asset) && got.includes('manifest.json'), 'repair downloads only the missing file', got.join(', '))
+        check(sha(path.join(nb, same.path)) === same.sha256, 'restored bytes match', same.path)
+        const saved = readdirSync(st.game).find(n => n.startsWith(st.stem + '.previous-'))
+        check(saved && readFileSync(path.join(st.game, saved, 'keep.txt'), 'utf8') === 'personal', 'preserved player file', saved)
+        check(!existsSync(path.join(unrelated, 'pack')), 'unrelated staging was never indexed', unrelated)
+        check(readFileSync(path.join(unrelated, 'keep.txt'), 'utf8') === 'notes', 'preserved unrelated staging', unrelated)
+      } else check(JSON.stringify(got) === JSON.stringify(['manifest.json']), 'D4a the reinstall downloads only the file list — every file from the bundle left in the game, no volume', got.join(', ') || 'none')
       check(aText() === 'mod A 1.0.1' && existsSync(b) && existsSync(journal), 'D4a the game has build 1.0.1 (ModA 1.0.1, ModB) and its journal', aText())
       const newPid = await until(() => pidOf(path.join(nb, 'KrinikConanLauncher.exe')), 15000)
       if (newPid) killPid(newPid)
@@ -758,6 +775,7 @@ async function main() {
       // since epic 55 B5 the parts go right after a good unpack; a failed install is retried from the unpacked bundle (its install.cmd)
       check(!existsSync(path.join(st.game, `${st.stem}_parts`)) && existsSync(path.join(st.game, st.stem, 'install.cmd')), 'the parts are gone after the unpack; the unpacked bundle stays for a retry', '')
       check(!/поставлена из/.test(logText()), 'the log does not claim the build installed', logText().trim().split('\n').slice(-2).join(' | '))
+      check(/экран: partial/.test(logText()), 'failed install is marked incomplete', logText().trim().split('\n').slice(-2).join(' | '))
       // epic 55 B7 п. 2: the retry does not download 13 GB again — the unpacked bundle of this version is installed as it is.
       click(pid, 'Обновить сборку')
       const retry = dialog(pid, '7')
