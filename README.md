@@ -1,8 +1,8 @@
-<p align="center">
-  <a href="art/screenshots/hero_oasis_0_9_2.webp"><img src="art/screenshots/hero_oasis_0_9_2.webp" alt="Conan Exiles Enhanced 3.2.0 · Krinik Mod Pack 0.9.2" width="100%"></a>
-</p>
-
 <a id="russian"></a>
+
+<p align="center">
+  <img src="art/logos/krinik-modpack-logo.webp" alt="Krinik Mod Pack" width="640">
+</p>
 
 # Krinik's Conan Exiles Enhanced ModPack
 
@@ -22,16 +22,19 @@
   <a href="#1-общие-сведения">Общие сведения</a> · <a href="#2-состав-сборки">Состав</a> · <a href="#3-установка">Установка</a> · <a href="#4-удаление">Удаление</a> · <a href="#5-отзывы-и-обратная-связь">Отзывы</a> · <a href="#6-ссылки">Ссылки</a> · <a href="#7-правообладатели-и-отказ-от-ответственности">Правообладатели</a> · <a href="#8-лицензия">Лицензия</a>
 </p>
 
-**Сборка модов Krinik Mod Pack для Conan Exiles Enhanced 3.2.0 объединяет 9 модов автора сборки, 63 мода других авторов из Мастерской Steam и с Nexus Mods, загрузчик UE4SS и лаунчер. Сборка рассчитана на русскую версию игры.**
-
-**Для игры 3.2.0** скачайте [лаунчер 1.2.1](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/launcher-v1.2.1) и установите [сборку 0.9.2](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.2). Если сборка 0.9.2 уже установлена, нажмите «Обновить лаунчер». Для игры 3.1.1 используйте [сборку 0.9.1](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.1). Перед обновлением сохраните копию папки `ConanSandbox/Saved`.
-
-Установить сборку, обновить её, запустить с ней игру и удалить сборку можно в одном окне лаунчера. Лаунчер находит игру на компьютере и может скачать сборку с GitHub. О новой версии сборки лаунчер сообщает сам, а себя обновляет отдельно от сборки. Отчёт для автора сборки игрок собирает прямо из меню игры.
+**Стреляйте из лука в прыжке, отталкивайтесь от стен при подъёме и развивайте героя до 10 000-го уровня.** В сборке есть мини-карта, счётчик урона и настройки камеры. Язык игры переключится на русский.
 
 <p align="center">
   <a href="https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/download/launcher-v1.2.1/KrinikConanLauncher.exe"><img src="art/buttons/download_ru.webp" alt="Скачать лаунчер KrinikConanLauncher.exe" width="420"></a>
 </p>
 
+**Игра 3.2.0** · [Сборка 0.9.2](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.2) · [Лаунчер 1.2.1](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/launcher-v1.2.1) · [Руководство в PDF](docs/guide/Krinik-Conan-3.2.0-guide.pdf)
+
+Для игры 3.1.1 скачайте [сборку 0.9.1](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.1).
+
+<p align="center">
+  <a href="art/screenshots/hero_oasis_0_9_2.webp"><img src="art/screenshots/hero_oasis_0_9_2.webp" alt="Conan Exiles Enhanced 3.2.0 · Krinik Mod Pack 0.9.2" width="100%"></a>
+</p>
 
 <table>
   <tr>
@@ -50,24 +53,22 @@
 
 ## 1. Общие сведения
 
-### 1.1. О сборке
+### 1.1. Что изменилось в сборке 0.9.2
 
-**[Krinik Mod Pack 0.9.2](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.2) · [Krinik Conan Launcher 1.2.1](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/launcher-v1.2.1)**
+Сборка поддерживает Conan Exiles Enhanced 3.2.0 (CL-386452).
 
-- Для игры 3.2.0 обновлена таблица характеристик предметов в LegitReligious. Добавлены пути к вступительному ролику, по которым его ищет новая версия игры.
-- Вкладки «Таланты» и «Хар-ки» теперь открывает сама игра. До переноса сборки на 3.2.0 я проверил обе вкладки в игре 3.1.1. Категории талантов переключались мышью и клавишами Shift+Q и Shift+E. После повышения уровня очки появились без перезапуска игры.
-- В окне выбора имени кнопка «Готово» оставляет больше места для подсказки Enter.
-- В Ironlight исправил распознавание русских названий занятий в расписании на ночь, день и вечер. Если занятие сбросилось на «ничего», после обновления назначьте его заново.
-- После ошибки установщика лаунчер предупреждает о неполной установке и предлагает повторить её или удалить сборку. При повторной установке по списку файлов лаунчер сверяет содержимое папки и скачивает недостающее. Если папка этой версии уже есть, лаунчер добавляет к её имени «.previous-…» и сохраняет её рядом с новой.
+- **Повышение уровня.** Новые очки характеристик и талантов доступны сразу, без перезапуска игры.
+- **Таланты.** Исправлена ошибка, из-за которой категории не переключались мышью или сочетаниями `Shift+Q` и `Shift+E`.
+- **Расписание в Ironlight.** При повторном открытии расписания выбранное на русском языке занятие больше не сбрасывается на «ничего». Если занятие уже сбросилось, назначьте его заново.
+- **Создание персонажа.** В окне ввода имени надпись «Готово» больше не перекрывает подсказку `Enter`.
 
-1. Версия сборки 0.9.2 собрана для Conan Exiles Enhanced 3.2.0 (билд CL-386452). Номер с окончанием RC и цифрой носит тестовая сборка. Перед версией 0.9.1 вышли тестовые сборки 0.9.1-RC1, 0.9.1-RC2, 0.9.1-RC3 и 0.9.1-RC4, и на них автор проверил весь путь установки и обновления сборки. Версия 0.9.0 от 2 ноября 2026 года стала первым выпуском сборки для Conan Exiles Enhanced 3.0.1 (билд CL-379176). Затем сборка перешла на версию игры 3.1.0, а 17 ноября 2026 года на 3.1.1. Сборка 0.9.2 выпущена для игры 3.2.0. Раньше автор готовил сборку под версии игры 2.1.1 и 2.2.3. Номер 1.0.0 у сборки встречается дважды: так называлась ранняя бета-версия для игры 2.2.3, и так будет называться первый полноценный выпуск сборки. Что в сборке ещё не доделано и что автор собирается сделать к этому выпуску, перечислено в главе «Известные проблемы и планы на 1.0.0» руководства пользователя.
-2. Состав сборки и порядок загрузки модов задаёт манифест `modpack.json`. Файлы сборки по папке игры раскладывает движок [KUMM](https://github.com/MikalaiKryvusha/kumm).
-3. В переводе использованы термины русской версии игры. В Ironlight часть названий оставлена на английском для совместимости.
-4. Руководство пользователя лежит в файле [docs/guide/Krinik-Conan-3.2.0-guide.pdf](docs/guide/Krinik-Conan-3.2.0-guide.pdf). В нём описаны возможности сборки, клавиши, состав и история версий.
+**Лаунчер 1.2.1.** После обрыва связи можно продолжить скачивание, начатое в 1.2.0. Если у вас уже стоит сборка 0.9.2, нажмите «Обновить лаунчер». Переустанавливать сборку не нужно.
 
-На тестовом компьютере с GeForce RTX 5070 Ti при выводе 3840 × 2160, с DLSS и без генерации кадров, средняя частота на полёте по миру составила 47,3 кадра/с. Показатель 1 % low составил 18,3 кадра/с. За 175 секунд 118 кадров заняли 50 мс или больше. После перезапуска игры средняя частота на этом маршруте составила 58,6 кадра/с при 1 % low 25,3, с одной паузой в 2,76 с. Повторный полёт без перезапуска игры дал 61,9 кадра/с при 1 % low 26,2 и 28 кадров по 50 мс или дольше. При перемещении возможны рывки.
+**Известные проблемы**
 
-В настройках администратора Pickup+ недоступны два списка. Игра также сообщает об ошибках загрузки команд чата Emberlight и объединения отдельных таблиц модов. Эти сообщения были и в 3.1.1. Все 66 пакетов загрузились в одиночной игре. Сетевой режим и совместимость старых сохранений не проверялись.
+- При перемещении по миру возможны рывки. В некоторых лагерях могут отсутствовать NPC. У части игроков игра вылетает с ошибкой DirectX 12.
+- В настройках администратора Pickup+ недоступны два списка. Некоторые команды чата Emberlight могут не работать.
+- Совместимость со старыми сохранениями и работа в сетевой игре не подтверждены.
 
 ### 1.2. Содержимое репозитория
 
@@ -80,11 +81,11 @@
 | `docs/` | заметки по игре, модам и их совместимости |
 | `art/` | логотипы, значки, снимки экрана и обои сборки вместе с исходниками обоев |
 
-Архивы модов других авторов в репозитории не хранятся: автор сборки берёт их из Мастерской Steam и с Nexus Mods, когда собирает выпуск. Игрок получает все моды готовыми в архиве сборки и ничего не скачивает отдельно.
+Все моды входят в сборку. Скачивать их по отдельности не нужно.
 
 ## 2. Состав сборки
 
-В сборку входят 9 модов её автора, загрузчик UE4SS и 63 мода других авторов. Тексты модов других авторов переводит на русский язык мод KrinikConanRussianTranslation. Пометку **KRINIK MODIFIED** носит мод другого автора, в файлах которого автор сборки сам что-то изменил: перевёл тексты, до которых общий перевод не доходит, поправил интерфейс или исправил ошибки.
+В сборку входят 9 модов от Krinik, 63 мода других авторов и загрузчик UE4SS. Пометка **KRINIK MODIFIED** означает, что мод дополнительно переведён или доработан для этой сборки.
 
 Таблица 1 — Моды сборки
 
@@ -166,7 +167,7 @@
 
 ## 3. Установка
 
-Установите сборку через лаунчер или скачайте архив самостоятельно. Если вы обновили игру до 3.2.0, перед запуском обновите и сборку.
+Закройте игру и сохраните копию папки `ConanSandbox/Saved`. Если вы перешли на игру 3.2.0, обновите сборку до первого запуска игры.
 
 ### 3.1. Установка лаунчером
 
@@ -174,28 +175,21 @@
   <a href="art/screenshots/launcher_121_ru.png"><img src="art/screenshots/launcher_121_ru.png" alt="Лаунчер 1.2.1 после установки сборки 0.9.2" width="860"></a>
 </p>
 
-1. Убедитесь, что установлена игра Conan Exiles Enhanced 3.2.0 (билд CL-386452).
-2. Скачайте со страницы лаунчера 1.2.1 на GitHub файл `KrinikConanLauncher.exe` и запустите его из любой папки. Лаунчер сам найдёт игру на компьютере.
-3. Нажмите «Установить сборку». Лаунчер сверит файлы по списку, скачает недостающие, проверит их и установит сборку.
+1. [Скачайте лаунчер 1.2.1](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/download/launcher-v1.2.1/KrinikConanLauncher.exe) и запустите его.
+2. Если игра не найдена, нажмите «Указать папку игры» и выберите папку с `ConanSandbox.exe`.
+3. Нажмите «Установить сборку» или «Обновить сборку». Проверьте объём загрузки и подтвердите установку.
 4. Нажмите «Играть».
 
-Если лаунчер не нашёл игру, нажмите «Указать папку игры» и выберите папку, где лежит `ConanSandbox.exe`. После обрыва связи восстановите подключение. Если видите «Проверить ещё раз», нажмите эту кнопку. При первой установке нажмите «Установить сборку» ещё раз. При обновлении нажмите «Обновить сборку». Если лаунчер уже скачал часть архива и предлагает «Продолжить скачивание», нажмите эту кнопку.
-
-При установке по списку файлов лаунчер 1.2.1 сохраняет незавершённые загрузки в папке `.krinik-downloads` внутри папки игры. Для выпуска без архива достаточно скачать лаунчер. В архив 0.9.2 входит лаунчер 1.2.0. Если установили сборку вручную, нажмите «Обновить лаунчер».
+**Если загрузка прервалась**, восстановите подключение и повторите последнее действие. Если видите «Проверить ещё раз» или «Продолжить скачивание», нажмите эту кнопку. Сохраните папку `.krinik-downloads` до конца установки.
 
 ### 3.2. Установка из архива
 
-1. Убедитесь, что установлена игра Conan Exiles Enhanced 3.2.0 (билд CL-386452).
-2. Скачайте в одну папку все части архива сборки со страницы выпуска сборки на GitHub: файлы с окончаниями `.zip.001`, `.zip.002` и следующие, всего 12,8 ГБ.
-3. Откройте первую часть, файл с окончанием `.zip.001`, в 7-Zip или WinRAR и распакуйте сборку в папку игры, где лежит `ConanSandbox.exe`. Проводник Windows части такого архива не открывает. В папке игры появится папка сборки: её имя начинается с `Krinik_Mod_Pack_` и кончается номером версии.
-4. Запустите `KrinikConanLauncher.exe` из папки сборки и нажмите «Установить сборку». Лаунчер находит игру по папке, в которой лежит сборка.
-5. Нажмите «Играть».
+1. Скачайте из [выпуска 0.9.2](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.2) все семь частей архива (12,8 ГБ) в одну папку.
+2. Откройте `Krinik_Mod_Pack_0_9_2.zip.001` в 7-Zip или WinRAR. Распакуйте архив в папку с `ConanSandbox.exe`.
+3. В папке `Krinik_Mod_Pack_0_9_2` запустите `KrinikConanLauncher.exe` из Проводника и нажмите «Установить сборку».
+4. В архив входит лаунчер 1.2.0. После установки нажмите «Обновить лаунчер», затем «Играть».
 
-Сборка переключает игру на русский язык.
-
-Сборку можно установить и без лаунчера: запустите файл `install.cmd` в папке сборки.
-
-В архиве сборки лежат обои для рабочего стола: V1, V2 «Тёплый», V2 «Реализм», V2 female beta «Реализм» и V2 female beta «Тёплый». Каждый вариант обоев есть в разрешениях 4K, 2K и 1080p.
+Для установки без лаунчера запустите `install.cmd` в папке сборки. Там же в папке `wallpapers` лежат обои для рабочего стола в разрешениях 1080p, 2K и 4K.
 
 ## 4. Удаление
 
@@ -203,17 +197,18 @@
 2. Запустите `KrinikConanLauncher.exe` и нажмите «Удалить сборку».
 3. Подтвердите удаление в появившемся окне.
 
-После удаления сборки игра вернётся в то состояние, в котором была до установки. Сборку можно удалить и без лаунчера: запустите файл `uninstall_krinik_build.cmd` в папке игры.
+Для удаления без лаунчера запустите `uninstall_krinik_build.cmd` в папке игры.
 
 ## 5. Отзывы и обратная связь
 
-Отзыв, вопрос, сообщение о сбое или предложение, как улучшить сборку, присылайте её автору по электронной почте или сообщением в разделе Issues этого репозитория. Если игра вылетела, зависла или мод в ней работает неправильно, приложите к сообщению отчёт. Соберите и отправьте его так:
+Задайте вопрос или сообщите об ошибке в [Issues](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/issues) или по почте [kotkrinik@yandex.ru](mailto:kotkrinik@yandex.ru).
 
-1. Нажмите кнопку «Отзыв» в главном меню игры или в меню Esc. Если игра закрыта, запустите `KrinikConanLauncher.exe`, нажмите «Отзыв», затем «Собрать отчёт».
-2. Дождитесь, пока на рабочем столе появится файл `Conan-report-<дата>_<время>.zip`.
-3. Отправьте файл автору сборки по электронной почте на адрес kotkrinik@yandex.ru или приложите его к сообщению в разделе [Issues](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/issues). Опишите, что происходило в игре перед сбоем и повторяется ли сбой.
+Если игра вылетает, зависает или мод работает неправильно, укажите версию игры и сборки, опишите, что произошло, и приложите отчёт.
 
-Если игра упала, при следующем запуске лаунчер покажет окно «Отчёт о падении игры» и предложит собрать отчёт для автора сборки. Нажмите в этом окне «Да»: файл отчёта появится на рабочем столе, а в браузере откроется новое сообщение в разделе Issues. Приложите к сообщению файл отчёта и напишите, что происходило в игре перед падением.
+1. В главном меню игры или в меню `Esc` нажмите «Отзыв». Если игра закрыта, в лаунчере нажмите «Отзыв», затем «Собрать отчёт».
+2. Прикрепите файл `Conan-report-<дата>_<время>.zip` с рабочего стола к сообщению или письму.
+
+После вылета лаунчер предложит собрать отчёт при следующем запуске. Нажмите «Да» и прикрепите архив к открывшейся форме на GitHub.
 
 В отчёт входят журналы игры, журнал Lua-модов и сведения о вылетах (без дампов памяти). Имя компьютера, путь к профилю, идентификаторы машины и аккаунта в отчёт не попадают. Если вы пишете с вопросом или предложением, отчёт не нужен.
 
@@ -244,6 +239,10 @@
 
 <a id="english"></a>
 
+<p align="center">
+  <img src="art/logos/krinik-modpack-logo.webp" alt="Krinik Mod Pack" width="640">
+</p>
+
 # Krinik's Conan Exiles Enhanced ModPack
 
 <h3 align="center"><em>Krinik Mod Pack 0.9.2 for Conan Exiles Enhanced 3.2.0</em></h3>
@@ -262,16 +261,19 @@
   <a href="#1-general">General</a> · <a href="#2-contents-of-the-pack">Contents</a> · <a href="#3-installation">Installation</a> · <a href="#4-removal">Removal</a> · <a href="#5-feedback">Feedback</a> · <a href="#6-links">Links</a> · <a href="#7-rights-holders-and-disclaimer">Rights holders</a> · <a href="#8-license">License</a>
 </p>
 
-**Krinik Mod Pack is a mod pack for Conan Exiles Enhanced 3.2.0: 9 mods by the pack author, 63 mods by other authors from the Steam Workshop and Nexus Mods, the UE4SS loader and a launcher. The pack targets the Russian version of the game.**
-
-**For game 3.2.0**, download [launcher 1.2.1](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/launcher-v1.2.1) and install [pack 0.9.2](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.2). If you already have 0.9.2, choose Update launcher. For game 3.1.1, use [pack 0.9.1](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.1). Back up `ConanSandbox/Saved` before updating.
-
-From a single launcher window you can install, update and remove the pack and start the game with it. The launcher finds the game on your computer and can download the pack from GitHub. It tells you when a new version of the pack is out, and it updates itself separately from the pack. You can collect a report for the pack author right from the game menu.
+**Shoot in midair, push off walls while climbing and reach level 10,000.** The pack includes a minimap, a damage meter and adjustable camera controls. The launcher supports English, but the pack sets the game to Russian.
 
 <p align="center">
   <a href="https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/download/launcher-v1.2.1/KrinikConanLauncher.exe"><img src="art/buttons/download_en.webp" alt="Download the launcher KrinikConanLauncher.exe" width="420"></a>
 </p>
 
+**Game 3.2.0** · [Pack 0.9.2](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.2) · [Launcher 1.2.1](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/launcher-v1.2.1) · [PDF guide in Russian](docs/guide/Krinik-Conan-3.2.0-guide.pdf)
+
+For game 3.1.1, download [pack 0.9.1](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.1).
+
+<p align="center">
+  <a href="art/screenshots/hero_oasis_0_9_2.webp"><img src="art/screenshots/hero_oasis_0_9_2.webp" alt="Conan Exiles Enhanced 3.2.0 · Krinik Mod Pack 0.9.2" width="100%"></a>
+</p>
 
 <table>
   <tr>
@@ -290,24 +292,22 @@ From a single launcher window you can install, update and remove the pack and st
 
 ## 1. General
 
-### 1.1. About the pack
+### 1.1. What’s new in pack 0.9.2
 
-**[Krinik Mod Pack 0.9.2](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.2) · [Krinik Conan Launcher 1.2.1](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/launcher-v1.2.1)**
+The pack supports Conan Exiles Enhanced 3.2.0 (CL-386452).
 
-- LegitReligious uses the 3.2.0 item stat table. The pack now supplies the short intro at the paths the game looks up.
-- The game now opens its own Knowledge and Attributes panels. I tested both panels on game version 3.1.1 before porting the pack to 3.2.0. I could switch Knowledge categories with the mouse or Shift+Q and Shift+E. New points appeared after levelling up without restarting the game.
-- The Russian name confirmation button uses a shorter label to leave room for the Enter prompt.
-- Ironlight now recognizes Russian activity names for night, day and evening. If a previous selection reverted to Nothing, assign it again after updating.
-- If the installer reports a partial installation, the launcher offers recovery or removal. When reinstalling from the file manifest, it checks the existing files and downloads missing data. If the folder for this version already exists, the launcher keeps it alongside the new folder and adds “.previous-…” to its name.
+- **Leveling up.** Spend Attribute and Knowledge points as soon as you level up. You no longer need to restart the game.
+- **Knowledge.** You can switch categories again by clicking a category or pressing `Shift+Q` or `Shift+E`.
+- **Ironlight schedules.** Activities selected in Russian no longer revert to “Nothing” when you reopen the schedule. Reassign any activities that were already reset.
+- **Character creation.** The confirmation button on the Russian naming screen no longer overlaps the `Enter` prompt.
 
-1. Pack version 0.9.2 is built for Conan Exiles Enhanced 3.2.0 (build CL-386452). A version number that ends in RC and a digit marks a test build. The test builds 0.9.1-RC1, 0.9.1-RC2, 0.9.1-RC3 and 0.9.1-RC4 came out before version 0.9.1, and the author tested the whole installation and update path on them. Version 0.9.0, released on 2 November 2026, was the first release of the pack for Conan Exiles Enhanced 3.0.1 (build CL-379176); the pack then moved to game version 3.1.0 and, on 17 November 2026, to 3.1.1. Pack 0.9.2 targets 3.2.0. Before that, the author built the pack for game versions 2.1.1 and 2.2.3. The number 1.0.0 appears twice in the pack's history: the early beta for game version 2.2.3 was released as 1.0.0, and the first full release of the pack will carry that number too. The user guide's chapter “Известные проблемы и планы на 1.0.0” (Known issues and plans for 1.0.0) lists what is not finished yet and what the author plans for that release.
-2. The manifest `modpack.json` defines what the pack contains and the order in which the mods load. The [KUMM](https://github.com/MikalaiKryvusha/kumm) engine deploys the pack into the game folder.
-3. The translation follows the Russian game terminology. Some Ironlight labels stay in English for compatibility.
-4. The user guide, [docs/guide/Krinik-Conan-3.2.0-guide.pdf](docs/guide/Krinik-Conan-3.2.0-guide.pdf) (in Russian), covers the pack's features, keys, contents and version history.
+**Launcher 1.2.1.** You can resume downloads started in 1.2.0. If you already have pack 0.9.2, choose **Update launcher**. You can keep your installed pack.
 
-On a GeForce RTX 5070 Ti at 3840 × 2160 output with DLSS and frame generation off, our 175-second fly-through averaged 47.3 FPS with an 18.3 FPS 1 % low. We measured 118 frames at 50 ms or longer. After restarting, the same route averaged 58.6 FPS (25.3 FPS 1 % low) with one 2.76 s pause. A second pass in that session averaged 61.9 FPS (26.2 FPS 1 % low) with 28 frames at or above 50 ms. Stutter is possible during travel.
+**Known issues**
 
-Two Pickup+ admin selectors are unavailable. The game also logs errors for Emberlight chat commands and some mod table merges, as it did on 3.1.1. All 66 mod packages loaded in single-player. Online play and existing saves were not tested.
+- You may notice stuttering while traveling. Players have also reported empty NPC camps and DirectX 12 crashes.
+- Two lists in the Pickup+ admin settings are unavailable. Some Emberlight chat commands may not work.
+- Compatibility with existing saves and online play is unconfirmed.
 
 ### 1.2. Contents of the repository
 
@@ -320,11 +320,11 @@ Two Pickup+ admin selectors are unavailable. The game also logs errors for Ember
 | `docs/` | notes on the game, the mods and their compatibility |
 | `art/` | the pack's logos, icons, screenshots and wallpapers, with the wallpaper sources |
 
-Archives of other authors' mods are not stored in the repository: the pack author takes them from the Steam Workshop and Nexus Mods when making a release. Players get every mod ready-made in the pack archive and download nothing separately.
+All mods are included in the pack. You don't need to download them individually.
 
 ## 2. Contents of the pack
 
-The pack holds 9 mods by its author, the UE4SS loader and 63 mods by other authors. The KrinikConanRussianTranslation mod translates the texts of the other authors' mods into Russian. **KRINIK MODIFIED** marks a mod by another author whose own files the pack author has changed: translated texts that the shared translation cannot reach, fixed its interface or fixed its bugs.
+The pack includes 9 mods by Krinik, 63 by other authors and the UE4SS loader. **KRINIK MODIFIED** marks mods with additional translations or changes made for this pack.
 
 Table 1 — Mods of the pack
 
@@ -406,7 +406,7 @@ Table 1 — Mods of the pack
 
 ## 3. Installation
 
-Use the launcher or download the archive yourself. If you updated the game to 3.2.0, update the pack before playing.
+Close the game and back up `ConanSandbox/Saved`. If you upgraded to game version 3.2.0, update the pack before you play.
 
 ### 3.1. Installing with the launcher
 
@@ -414,28 +414,21 @@ Use the launcher or download the archive yourself. If you updated the game to 3.
   <a href="art/screenshots/launcher_121_en.png"><img src="art/screenshots/launcher_121_en.png" alt="Launcher 1.2.1 after installing pack 0.9.2" width="860"></a>
 </p>
 
-1. Make sure Conan Exiles Enhanced 3.2.0 (build CL-386452) is installed.
-2. Download `KrinikConanLauncher.exe` from the launcher 1.2.1 release page on GitHub and run it from any folder. The launcher finds the game on your computer by itself.
-3. Press “Install mod pack” (“Установить сборку” in the Russian window). The launcher checks the file list, downloads and verifies missing files, then installs the pack.
-4. Press “Play”.
+1. [Download launcher 1.2.1](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/download/launcher-v1.2.1/KrinikConanLauncher.exe) and run it.
+2. If the launcher can't find the game, click **Choose game folder** and select the folder containing `ConanSandbox.exe`.
+3. Select **Install mod pack** or **Update mod pack**. Check the download size and confirm.
+4. Select **Play**.
 
-If the launcher cannot find the game, press “Choose game folder” and pick the folder that contains `ConanSandbox.exe`. Reconnect after an interruption. If you see “Check again”, click it. For a first installation, press “Install mod pack” again. For an interrupted update, press “Update mod pack”. If the launcher has already downloaded part of the archive and offers “Resume download”, use that button.
-
-Launcher 1.2.1 keeps partial downloads for file-based installs in `.krinik-downloads` inside the game folder. For a release without an archive, just download the launcher. The 0.9.2 archive includes launcher 1.2.0. After a manual installation, choose Update launcher.
+**If the download stops**, reconnect and repeat the last action. If you see **Check again** or **Resume download**, select it. Keep the `.krinik-downloads` folder until installation is complete.
 
 ### 3.2. Installing from the archive
 
-1. Make sure Conan Exiles Enhanced 3.2.0 (build CL-386452) is installed.
-2. Download all parts of the pack archive from the pack's release page on GitHub into one folder: the files ending in `.zip.001`, `.zip.002` and so on, 12.8 GB in total.
-3. Open the first part, the file ending in `.zip.001`, in 7-Zip or WinRAR and extract the pack into the game folder, the one that contains `ConanSandbox.exe`. Windows Explorer cannot open the parts of this archive. A pack folder appears in the game folder; its name starts with `Krinik_Mod_Pack_` and ends with the version number.
-4. Run `KrinikConanLauncher.exe` from the pack folder and press “Install mod pack”. The launcher finds the game through the folder the pack was extracted into.
-5. Press “Play”.
+1. Save all seven archive parts (12.8 GB) from [release 0.9.2](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/releases/tag/v0.9.2) in one folder.
+2. Open `Krinik_Mod_Pack_0_9_2.zip.001` in 7-Zip or WinRAR. Extract the archive into the folder containing `ConanSandbox.exe`.
+3. In Windows Explorer, open `Krinik_Mod_Pack_0_9_2`, run `KrinikConanLauncher.exe` and select **Install mod pack**.
+4. The archive includes launcher 1.2.0. After installation, select **Update launcher**, then **Play**.
 
-The pack switches the game to Russian.
-
-You can also install the pack without the launcher: run `install.cmd` in the pack folder.
-
-The pack archive also contains desktop wallpapers: V1, V2 “Тёплый” (Warm), V2 “Реализм” (Realism), V2 female beta “Реализм” (Realism) and V2 female beta “Тёплый” (Warm), each in 4K, 2K and 1080p.
+To install without the launcher, run `install.cmd` in the pack folder. The `wallpapers` folder contains desktop backgrounds in 1080p, 2K and 4K.
 
 ## 4. Removal
 
@@ -443,17 +436,18 @@ The pack archive also contains desktop wallpapers: V1, V2 “Тёплый” (Wa
 2. Run `KrinikConanLauncher.exe` and press “Remove mod pack”.
 3. Confirm the removal in the dialog that opens.
 
-The game returns to the state it was in before the pack was installed. You can also remove the pack without the launcher: run `uninstall_krinik_build.cmd` in the game folder.
+To uninstall without the launcher, run `uninstall_krinik_build.cmd` in the game folder.
 
 ## 5. Feedback
 
-Send feedback, questions, crash reports and suggestions to the pack author by email or as an issue in this repository. Attach a report to any message about a crash, a freeze or a mod that misbehaves.
+Ask a question or report a bug in [Issues](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/issues) or by email at [kotkrinik@yandex.ru](mailto:kotkrinik@yandex.ru).
 
-1. Press the “Отзыв” (Feedback) button in the game's main menu or in the Esc menu. If the game is closed, run `KrinikConanLauncher.exe`, press “Feedback”, then “Collect report”.
-2. Wait until `Conan-report-<date>_<time>.zip` appears on the desktop.
-3. Send the file to the pack author by email to kotkrinik@yandex.ru or attach it to a message in the repository's [Issues](https://github.com/MikalaiKryvusha/Kriniks_Conan_Exiles_Enhanced_ModPack/issues) section. Describe what happened in the game before the crash and whether it happens again.
+For crashes, freezes or mod problems, include your game and pack versions, describe what happened and attach a report.
 
-If the game crashes, the next time the launcher starts it shows the “Game crash report” window and offers to collect a report for the pack author. Press “Yes” in that window: the report file appears on the desktop, and the browser opens a new issue on GitHub. Attach the report file to it and describe what was happening in the game before the crash.
+1. Select **Feedback** in the main menu or the `Esc` menu. If the game is closed, select **Feedback** and then **Collect report** in the launcher.
+2. Attach `Conan-report-<date>_<time>.zip` from your desktop to your issue or email.
+
+After a crash, the launcher offers to collect a report the next time it starts. Select **Yes** and attach the archive to the GitHub form that opens.
 
 The report holds the game logs, crash records without memory dumps and the Lua mod log. Machine and account identifiers, the computer name and the profile path stay out of it. A question about the pack or an improvement request goes the same way and needs no report.
 
